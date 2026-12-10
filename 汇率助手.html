@@ -516,7 +516,7 @@ html[data-theme="dark"] .toast{background:rgba(58,58,84,.96);}
    ============================================================================ */
 const LS_KEY = 'flowfx.settings';
 const LS_FAV = 'flowfx.favs';
-const APP_VER = '1.9.0 (build 110)';
+const APP_VER = '1.9.1 (build 111)';
 
 /* 法币：price = 1 单位该币 = 多少 CNY（快照，联网后会被真实数据覆盖） */
 const FIAT = [
@@ -737,6 +737,8 @@ function loadSettings(){
       S.precision = Object.assign({}, DEFAULT_SETTINGS.precision, st.precision || {});
       S.markup = Object.assign({}, DEFAULT_SETTINGS.markup, st.markup || {});
       S.customApi = Object.assign({}, DEFAULT_SETTINGS.customApi, st.customApi || {});
+      if(!['ecb','frankfurter','custom'].includes(S.fiatSource)) S.fiatSource = 'frankfurter';
+      if(!['binance','coinpaprika','coinlore','cdn'].includes(S.cryptoSource)) S.cryptoSource = 'binance';
     }
   }catch(e){}
   try{
@@ -1809,12 +1811,10 @@ function openSource(kind){
   const opts = kind === 'fiat'
     ? [['ecb','ECB','src.official'],
        ['frankfurter','Frankfurter','src.free'],
-       ['fred','FRED','src.needkey'],
        ['custom', t('set.customApi'), 'src.custom']]
     : [['binance','Binance','src.primary'],
        ['coinpaprika','CoinPaprika','src.free'],
        ['coinlore','CoinLore','src.free'],
-       ['coingecko','CoinGecko Demo','src.needkey'],
        ['cdn','CDN','src.backup']];
   openSheet({
     title: kind === 'fiat' ? t('set.fiatSource') : t('set.cryptoSource'),
@@ -2085,7 +2085,7 @@ async function loadFiat(){
     const tier = FIAT_TIERS[i];
     try{
       const map = await tier.run();
-      const degraded = i !== startAt || S.fiatSource === 'ecb' || S.fiatSource === 'fred';
+      const degraded = i !== startAt || S.fiatSource === 'ecb';
       applyFiat(tier.name, map, tier.nature, degraded);
       logLine('fiat: ' + tier.id + ' ok · ' + Object.keys(map).length + ' pairs');
       return;
