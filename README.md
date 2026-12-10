@@ -36,7 +36,7 @@
 ```
 .
 ├─ 汇率助手.html                 主页面（单文件，唯一真源）
-├─ 汇率助手-1.9.0.apk            Android 安装包
+├─ 汇率助手-2.1.0.apk            Android 安装包
 ├─ 汇率助手App-设计规范.html      早期设计规范页
 └─ 汇率助手App/                  Android 壳工程
    ├─ AndroidManifest.xml        包名 com.flowfx.rate，minSdk 23 / targetSdk 34
