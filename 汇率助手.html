@@ -516,7 +516,7 @@ html[data-theme="dark"] .toast{background:rgba(58,58,84,.96);}
    ============================================================================ */
 const LS_KEY = 'flowfx.settings';
 const LS_FAV = 'flowfx.favs';
-const APP_VER = '1.9.1 (build 111)';
+const APP_VER = '1.9.2 (build 112)';
 
 /* 法币：price = 1 单位该币 = 多少 CNY（快照，联网后会被真实数据覆盖） */
 const FIAT = [
@@ -865,7 +865,7 @@ DICT['zh-Hans'] = {
   'set.about':'关于','set.version':'版本',
   'pick.title':'选择货币','pick.close':'关闭','pick.fiat':'法币','pick.crypto':'虚拟货币',
   'api.title':'自定义 API','api.url':'接口地址','api.key':'API Key','api.save':'保存',
-  'api.hint':'仅支持返回 JSON 的汇率接口；Key 只存在本机，导出时默认脱敏。',
+  'api.hint':'只填地址就行：公开、允许跨域的 JSON 汇率接口即可。返回里带 base 会自动按基准币换算。',
   'imp.title':'导入预览','imp.confirm':'确认导入','imp.cancel':'取消',
   'imp.invalid':'文件格式不正确，需要 FlowFX 导出的 JSON 或 CSV',
   'imp.keys':'将恢复 {n} 项设置、{m} 个收藏','imp.csvOnly':'仅导入 {m} 个收藏（CSV）',
@@ -923,7 +923,7 @@ DICT['zh-Hant'] = {
   'set.about':'關於','set.version':'版本',
   'pick.title':'選擇貨幣','pick.close':'關閉','pick.fiat':'法幣','pick.crypto':'虛擬貨幣',
   'api.title':'自訂 API','api.url':'介面位址','api.key':'API Key','api.save':'儲存',
-  'api.hint':'僅支援回傳 JSON 的匯率介面；Key 只存在本機，匯出時預設去識別化。',
+  'api.hint':'只填位址就行：公開、允許跨域的 JSON 匯率介面即可。回傳含 base 會自動按基準幣換算。',
   'imp.title':'匯入預覽','imp.confirm':'確認匯入','imp.cancel':'取消',
   'imp.invalid':'檔案格式不正確，需要 FlowFX 匯出的 JSON 或 CSV',
   'imp.keys':'將還原 {n} 項設定、{m} 個收藏','imp.csvOnly':'僅匯入 {m} 個收藏（CSV）',
@@ -981,7 +981,7 @@ DICT['en'] = {
   'set.about':'About','set.version':'Version',
   'pick.title':'Select currency','pick.close':'Close','pick.fiat':'Fiat','pick.crypto':'Crypto',
   'api.title':'Custom API','api.url':'Endpoint','api.key':'API key','api.save':'Save',
-  'api.hint':'JSON rate endpoints only. The key stays on this device and is redacted on export.',
+  'api.hint':'Paste the URL only. Public CORS-enabled JSON rate endpoints; a base field is detected automatically.',
   'imp.title':'Import preview','imp.confirm':'Import','imp.cancel':'Cancel',
   'imp.invalid':'Invalid file, a FlowFX JSON or CSV export is required',
   'imp.keys':'Restores {n} settings and {m} saved pairs','imp.csvOnly':'Import {m} saved pairs only (CSV)',
@@ -1039,7 +1039,7 @@ DICT['ja'] = {
   'set.about':'このアプリ','set.version':'バージョン',
   'pick.title':'通貨を選択','pick.close':'閉じる','pick.fiat':'法定通貨','pick.crypto':'暗号資産',
   'api.title':'カスタム API','api.url':'エンドポイント','api.key':'API キー','api.save':'保存',
-  'api.hint':'JSON を返すレート API のみ対応。キーは端末内のみ、書き出し時はマスクされます。',
+  'api.hint':'URL を貼るだけ。公開・CORS 対応の JSON レート API に対応し、base があれば自動判定します。',
   'imp.title':'読み込みプレビュー','imp.confirm':'読み込む','imp.cancel':'キャンセル',
   'imp.invalid':'ファイル形式が正しくありません（FlowFX の JSON / CSV が必要）',
   'imp.keys':'設定 {n} 件・お気に入り {m} 件を復元します','imp.csvOnly':'お気に入り {m} 件のみ読み込み（CSV）',
@@ -1842,21 +1842,19 @@ function openLang(){
   });
 }
 
-/* 自定义 API */
+/* 自定义 API：只填地址，其余自动识别 */
 function openApi(){
   openSheet({
     title: t('api.title'), sub: 'GET · JSON', kind:'api',
     body:'<div class="group-t">' + t('api.url') + '</div>' +
-      '<div class="search"><input id="apiUrl" placeholder="https://api.example.com/rates" value="' + esc(S.customApi.url) + '"></div>' +
-      '<div class="group-t">' + t('api.key') + '</div>' +
-      '<div class="search"><input id="apiKey" type="password" placeholder="sk-..." value="' + esc(S.customApi.key) + '"></div>' +
+      '<div class="search"><input id="apiUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com/latest?base=CNY" value="' + esc(S.customApi.url) + '"></div>' +
       '<p style="font-size:9.5px;line-height:1.7;color:var(--ink-3);margin:6px 2px 14px">' + t('api.hint') + '</p>' +
       '<button class="btn" id="apiSave">' + t('api.save') + '</button>'
   });
   $('#apiSave').addEventListener('click', () => {
     S.customApi.url = $('#apiUrl').value.trim();
-    S.customApi.key = $('#apiKey').value.trim();
     saveSettings(); closeSheet(); render(); toast(t('toast.saved'));
+    if(S.fiatSource === 'custom') loadRates(true);
   });
 }
 
@@ -2069,13 +2067,29 @@ async function loadFiat(){
     RATES.fiat = f;
     RATES.meta.fiat = {provider, at:Date.now(), nature, degraded, error:''};
   };
-  /* 0. 自定义接口（用户显式选择才用） */
+  /* 0. 自定义接口：只认地址，基准币自动识别 */
   if(S.fiatSource === 'custom' && S.customApi.url){
     try{
       const j = await fetchJSON(S.customApi.url, 6000);
-      const map = invertRates(j.rates || j.data || j);
+      const src = j.rates || j.data || j;
+      const base = String(j.base || j.base_code || j.baseCurrency || j.source || 'CNY').toUpperCase();
+      const cny = Number(src && src.CNY);
+      let map;
+      if(base !== 'CNY' && isFinite(cny) && cny > 0){
+        /* 1 base = cny CNY，交叉换算出「1 币 = x CNY」 */
+        map = {};
+        Object.keys(src).forEach(k => {
+          const code = k.toUpperCase(), v = Number(src[k]);
+          if(ALL[code] && ALL[code].kind === 'fiat' && isFinite(v) && v > 0){
+            map[code] = dstr(ddiv(D(String(cny)), D(String(v)), 12), 12, true);
+          }
+        });
+        if(Object.keys(map).length < 3) throw new Error('empty');
+      }else{
+        map = invertRates(src);
+      }
       applyFiat('Custom', map, 'live', false);
-      logLine('fiat: custom ok · ' + Object.keys(map).length + ' pairs');
+      logLine('fiat: custom ok · base ' + base + ' · ' + Object.keys(map).length + ' pairs');
       return;
     }catch(e){ logLine('fiat: custom failed ' + e.message); }
   }
