@@ -447,6 +447,20 @@ html[data-theme="dark"] .tip{background:rgba(58,58,84,.96);}
 }
 .search svg{width:14px;height:14px;color:var(--ink-3);flex:0 0 auto;}
 .search input{flex:1;font-size:12px;min-width:0;}
+/* 自定义 API：预设行 / 说明 / 错误 */
+.frow{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--card-2);border-radius:14px;padding:13px 13px;margin:2px 0 12px;
+  font-size:12px;font-weight:700;color:var(--ink);
+}
+.frow .rv{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--brand);min-width:0;}
+.frow .rv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.frow .rv svg{width:13px;height:13px;color:var(--ink-3);flex:0 0 auto;}
+.api-note{font-size:9.5px;line-height:1.7;color:var(--ink-3);margin:2px 2px 0;}
+.api-err{display:none;margin:10px 0 0;padding:10px 12px;border-radius:12px;
+  background:rgba(242,89,124,.10);color:var(--down);font-size:10px;line-height:1.7;font-weight:600;}
+.api-err.on{display:block;}
+.btn[disabled]{opacity:.55;pointer-events:none;}
 .pick{display:flex;align-items:center;gap:11px;padding:11px 4px;border-radius:12px;}
 .pick:active{background:var(--card-2);}
 .pick .mid{flex:1;min-width:0;}
@@ -516,7 +530,7 @@ html[data-theme="dark"] .toast{background:rgba(58,58,84,.96);}
    ============================================================================ */
 const LS_KEY = 'flowfx.settings';
 const LS_FAV = 'flowfx.favs';
-const APP_VER = '1.9.2 (build 112)';
+const APP_VER = '2.0.0 (build 113)';
 
 /* 法币：price = 1 单位该币 = 多少 CNY（快照，联网后会被真实数据覆盖） */
 const FIAT = [
@@ -703,7 +717,7 @@ const DEFAULT_SETTINGS = {
   fiatSource:'frankfurter', cryptoSource:'binance',
   precision:{mode:'auto', fiat:6, crypto:8, trim:true},
   markup:{on:false, pct:'1.2'},
-  customApi:{url:'', key:'', mask:true},
+  customApi:{url:'', key:'', mask:true, preset:'', path:''},
   lastUpdated:null
 };
 let S = Object.assign({}, DEFAULT_SETTINGS);
@@ -866,6 +880,11 @@ DICT['zh-Hans'] = {
   'pick.title':'选择货币','pick.close':'关闭','pick.fiat':'法币','pick.crypto':'虚拟货币',
   'api.title':'自定义 API','api.url':'接口地址','api.key':'API Key','api.save':'保存',
   'api.hint':'只填地址就行：公开、允许跨域的 JSON 汇率接口即可。返回里带 base 会自动按基准币换算。',
+  'api.preset':'接口预设','api.presetSub':'选一个现成接口，地址自动填好',
+  'api.keyOpt':'API Key（选填）','api.test':'测试并保存','api.testing':'检测中…',
+  'api.adv':'高级配置','api.advSub':'接口返回格式特殊时，手动指定汇率所在的路径',
+  'api.path':'JSON 路径','api.pathHint':'留空自动探测，例如 rates 或 data.rates',
+  'api.ok':'已识别 {n} 种货币','api.fail':'没识别出汇率结构','api.needUrl':'请先填接口地址','api.netFail':'接口打不开（网络或跨域被拦）',
   'imp.title':'导入预览','imp.confirm':'确认导入','imp.cancel':'取消',
   'imp.invalid':'文件格式不正确，需要 FlowFX 导出的 JSON 或 CSV',
   'imp.keys':'将恢复 {n} 项设置、{m} 个收藏','imp.csvOnly':'仅导入 {m} 个收藏（CSV）',
@@ -924,6 +943,11 @@ DICT['zh-Hant'] = {
   'pick.title':'選擇貨幣','pick.close':'關閉','pick.fiat':'法幣','pick.crypto':'虛擬貨幣',
   'api.title':'自訂 API','api.url':'介面位址','api.key':'API Key','api.save':'儲存',
   'api.hint':'只填位址就行：公開、允許跨域的 JSON 匯率介面即可。回傳含 base 會自動按基準幣換算。',
+  'api.preset':'介面預設','api.presetSub':'選一個現成介面，位址自動填好',
+  'api.keyOpt':'API Key（選填）','api.test':'測試並儲存','api.testing':'偵測中…',
+  'api.adv':'進階設定','api.advSub':'介面回傳格式特殊時，手動指定匯率所在路徑',
+  'api.path':'JSON 路徑','api.pathHint':'留空自動偵測，例如 rates 或 data.rates',
+  'api.ok':'已識別 {n} 種貨幣','api.fail':'沒辨識出匯率結構','api.needUrl':'請先填介面位址','api.netFail':'介面打不開（網路或跨域被擋）',
   'imp.title':'匯入預覽','imp.confirm':'確認匯入','imp.cancel':'取消',
   'imp.invalid':'檔案格式不正確，需要 FlowFX 匯出的 JSON 或 CSV',
   'imp.keys':'將還原 {n} 項設定、{m} 個收藏','imp.csvOnly':'僅匯入 {m} 個收藏（CSV）',
@@ -982,6 +1006,11 @@ DICT['en'] = {
   'pick.title':'Select currency','pick.close':'Close','pick.fiat':'Fiat','pick.crypto':'Crypto',
   'api.title':'Custom API','api.url':'Endpoint','api.key':'API key','api.save':'Save',
   'api.hint':'Paste the URL only. Public CORS-enabled JSON rate endpoints; a base field is detected automatically.',
+  'api.preset':'Preset','api.presetSub':'Pick a ready-made endpoint; the URL fills itself',
+  'api.keyOpt':'API key (optional)','api.test':'Test & save','api.testing':'Detecting...',
+  'api.adv':'Advanced','api.advSub':'Only if the response is unusual: point to the rates object',
+  'api.path':'JSON path','api.pathHint':'Leave empty to auto-detect, e.g. rates or data.rates',
+  'api.ok':'Detected {n} currencies','api.fail':'Could not find a rates object','api.needUrl':'Enter an endpoint first','api.netFail':'Endpoint unreachable (network or CORS)',
   'imp.title':'Import preview','imp.confirm':'Import','imp.cancel':'Cancel',
   'imp.invalid':'Invalid file, a FlowFX JSON or CSV export is required',
   'imp.keys':'Restores {n} settings and {m} saved pairs','imp.csvOnly':'Import {m} saved pairs only (CSV)',
@@ -1040,6 +1069,11 @@ DICT['ja'] = {
   'pick.title':'通貨を選択','pick.close':'閉じる','pick.fiat':'法定通貨','pick.crypto':'暗号資産',
   'api.title':'カスタム API','api.url':'エンドポイント','api.key':'API キー','api.save':'保存',
   'api.hint':'URL を貼るだけ。公開・CORS 対応の JSON レート API に対応し、base があれば自動判定します。',
+  'api.preset':'プリセット','api.presetSub':'既成の API を選ぶと URL が入ります',
+  'api.keyOpt':'API キー（任意）','api.test':'テストして保存','api.testing':'検出中…',
+  'api.adv':'詳細設定','api.advSub':'応答が特殊な場合にレートのパスを指定',
+  'api.path':'JSON パス','api.pathHint':'空なら自動検出（例 rates / data.rates）',
+  'api.ok':'{n} 通貨を検出しました','api.fail':'レート構造を検出できません','api.needUrl':'先に URL を入力してください','api.netFail':'接続できません（ネットワーク/CORS）',
   'imp.title':'読み込みプレビュー','imp.confirm':'読み込む','imp.cancel':'キャンセル',
   'imp.invalid':'ファイル形式が正しくありません（FlowFX の JSON / CSV が必要）',
   'imp.keys':'設定 {n} 件・お気に入り {m} 件を復元します','imp.csvOnly':'お気に入り {m} 件のみ読み込み（CSV）',
@@ -1842,20 +1876,221 @@ function openLang(){
   });
 }
 
-/* 自定义 API：只填地址，其余自动识别 */
-function openApi(){
+/* ============================================================================
+   自定义 API：预设 + 自动探测 + 失败兜底
+   ============================================================================ */
+const API_PRESETS = [
+  {id:'erapi', name:'ExchangeRate-API', tag:'src.free',
+   url:'https://open.er-api.com/v6/latest/CNY'},
+  {id:'frankfurter', name:'Frankfurter', tag:'src.free',
+   url:'https://api.frankfurter.app/latest?from=CNY'},
+  {id:'cdn', name:'Currency-API CDN', tag:'src.free',
+   url:'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.json'},
+  {id:'exhost', name:'exchangerate.host', tag:'src.needkey', keyParam:'access_key',
+   url:'https://api.exchangerate.host/latest?base=CNY'},
+  {id:'fixer', name:'Fixer', tag:'src.needkey', keyParam:'access_key',
+   url:'https://data.fixer.io/api/latest?base=CNY'},
+  {id:'custom', name:'', tag:'src.custom', url:''}
+];
+function presetOf(id){
+  return API_PRESETS.find(p => p.id === id) || API_PRESETS[API_PRESETS.length - 1];
+}
+function presetLabel(id){
+  const p = presetOf(id);
+  return id === 'custom' ? t('src.custom') : p.name + ' · ' + t(p.tag);
+}
+/* 有 Key 时按预设的传参名拼到地址上（地址已带同名参数则不动） */
+function keyUrl(url, key, param){
+  if(!key) return url;
+  const name = param || 'api_key';
+  if(new RegExp('[?&]' + name + '=', 'i').test(url)) return url;
+  return url + (url.indexOf('?') >= 0 ? '&' : '?') + name + '=' + encodeURIComponent(key);
+}
+function getByPath(obj, path){
+  if(!path) return undefined;
+  return String(path).split('.').reduce((o, k) => (o && typeof o === 'object') ? o[k] : undefined, obj);
+}
+/* 扫全树，找「数字最多且命中币种代码最多」的那一层 */
+function detectRatesLayer(root){
+  let best = null;
+  const walk = (node, path, depth) => {
+    if(!node || typeof node !== 'object' || Array.isArray(node) || depth > 4) return;
+    let nums = 0, hits = 0;
+    Object.keys(node).forEach(k => {
+      const v = node[k];
+      if(typeof v === 'number' && isFinite(v) && v > 0){
+        nums++;
+        if(ALL[String(k).toUpperCase()]) hits++;
+      }
+    });
+    if(nums >= 3){
+      const score = hits * 100 + nums;
+      if(!best || score > best.score) best = {path:path, node:node, score:score, hits:hits, nums:nums};
+    }
+    Object.keys(node).forEach(k => {
+      const v = node[k];
+      if(v && typeof v === 'object' && !Array.isArray(v)) walk(v, path ? path + '.' + k : k, depth + 1);
+    });
+  };
+  walk(root, '', 0);
+  if(!best) throw new Error('no rates object');
+  return best;
+}
+/* 约定：rates[C] = 1 基准币兑多少 C；CNY 存在时用 CNY 当支点，缺 CNY 时按基准=CNY */
+function buildFiatMap(layer){
+  const raw = {};
+  Object.keys(layer || {}).forEach(k => {
+    const code = String(k).toUpperCase(), v = Number(layer[k]);
+    if(ALL[code] && ALL[code].kind === 'fiat' && isFinite(v) && v > 0) raw[code] = v;
+  });
+  if(Object.keys(raw).length < 3) throw new Error('not enough currencies');
+  const pivot = raw.CNY;
+  const map = {};
+  Object.keys(raw).forEach(code => {
+    const price = pivot ? ddiv(D(String(pivot)), D(String(raw[code])), 12)
+                        : ddiv(D('1'), D(String(raw[code])), 12);
+    map[code] = dstr(price, 12, true);
+  });
+  map.CNY = '1';
+  return map;
+}
+/* 时间：找 date / time / timestamp 一类字段 */
+function detectTimeRaw(root, layer){
+  const keys = ['time_last_update_unix','time_last_update_utc','last_updated','lastupdate',
+                'updated_at','update_time','timestamp','updated','date','time'];
+  const scan = obj => {
+    if(!obj || typeof obj !== 'object') return null;
+    for(let i = 0; i < keys.length; i++){
+      if(obj[keys[i]] != null) return obj[keys[i]];
+    }
+    return null;
+  };
+  return scan(layer) || scan(root);
+}
+function parseTime(v){
+  if(v == null) return 0;
+  if(typeof v === 'number'){
+    if(v > 1e12) return v;
+    if(v > 1e9) return v * 1000;
+    return 0;
+  }
+  const s = String(v).trim();
+  if(/^\d+$/.test(s)){
+    const n = +s;
+    return n > 1e12 ? n : (n > 1e9 ? n * 1000 : 0);
+  }
+  const d = new Date(s.replace(/-/g, '/').replace('T', ' ').replace(/Z$/, ''));
+  return isNaN(d.getTime()) ? 0 : d.getTime();
+}
+
+/* 取一次、识别、跑通即保存；返回识别到的币种数 */
+function apiErrMsg(e){
+  const msg = (e && e.message) ? e.message : 'error';
+  const net = /fetch|network|load failed|timeout|abort/i.test(msg);
+  return (net ? t('api.netFail') : t('api.fail')) + ' · ' + msg;
+}
+async function apiTrySave(url, key, presetId, forcedPath){
+  const full = keyUrl(url, key, presetOf(presetId).keyParam);
+  const j = await fetchJSON(full, 8000);
+  let path = forcedPath || '', layer = path ? getByPath(j, path) : null;
+  if(!layer || typeof layer !== 'object'){
+    const det = detectRatesLayer(j);
+    layer = det.node; path = det.path;
+  }
+  const map = buildFiatMap(layer);
+  S.customApi = {url:url, key:key || '', mask:true, preset:presetId || 'custom', path:path};
+  S.fiatSource = 'custom';
+  saveSettings();
+  return Object.keys(map).length;
+}
+
+function openApi(presetId){
+  const cur = presetId || S.customApi.preset || 'custom';
+  const p = presetOf(cur);
   openSheet({
     title: t('api.title'), sub: 'GET · JSON', kind:'api',
+    body:'<div class="frow" data-act="apiPreset"><span>' + t('api.preset') + '</span>' +
+        '<span class="rv"><span>' + esc(presetLabel(cur)) + '</span>' + svg('chev') + '</span></div>' +
+      '<div class="group-t">' + t('api.url') + '</div>' +
+      '<div class="search"><input id="apiUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com/latest?base=CNY" value="' + esc(presetId ? p.url : S.customApi.url) + '"></div>' +
+      '<div class="group-t">' + t('api.keyOpt') + '</div>' +
+      '<div class="search"><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..." value="' + esc(S.customApi.key) + '"></div>' +
+      '<p class="api-note">' + t('api.hint') + '</p>' +
+      '<div class="api-err" id="apiErr"></div>' +
+      '<button class="btn" id="apiSave" style="margin-top:12px;width:100%">' + t('api.test') + '</button>' +
+      '<button class="btn ghost" id="apiAdv" style="margin-top:8px;width:100%">' + t('api.adv') + '</button>'
+  });
+  const errEl = $('#apiErr');
+  const showErr = msg => { errEl.textContent = msg; errEl.classList.add('on'); };
+  const clearErr = () => { errEl.classList.remove('on'); errEl.textContent = ''; };
+  $('#apiSave').addEventListener('click', async () => {
+    const url = $('#apiUrl').value.trim();
+    const key = $('#apiKey').value.trim();
+    const btn = $('#apiSave');
+    clearErr();
+    if(!url){ showErr(t('api.needUrl')); return; }
+    btn.disabled = true; btn.textContent = t('api.testing');
+    try{
+      const n = await apiTrySave(url, key, cur);
+      closeSheet(); render(); toast(t('api.ok', {n:n}));
+      loadRates(true);
+    }catch(e){
+      btn.disabled = false; btn.textContent = t('api.test');
+      showErr(apiErrMsg(e));
+    }
+  });
+  $('#apiAdv').addEventListener('click', () => openApiAdvanced($('#apiUrl').value.trim(), $('#apiKey').value.trim(), cur));
+}
+
+function openApiPresets(){
+  const cur = S.customApi.preset || '';
+  openSheet({
+    title: t('api.preset'), sub: t('api.presetSub'), kind:'api',
+    body: API_PRESETS.map(p =>
+      '<div class="pick" data-act="apiPresetPick:' + p.id + '">' +
+        '<div class="mid"><b>' + (p.id === 'custom' ? t('src.custom') : p.name +
+          ' <i class="kind">' + t(p.tag) + '</i>') + '</b><span>' + esc(p.url || t('api.url')) + '</span></div>' +
+        (cur === p.id ? '<span class="chk">✓</span>' : '') + '</div>').join('')
+  });
+}
+
+function openApiAdvanced(url, key, presetId){
+  const u = url || S.customApi.url || '';
+  const k = key != null ? key : (S.customApi.key || '');
+  const cur = presetId || S.customApi.preset || 'custom';
+  openSheet({
+    title: t('api.adv'), sub: t('api.advSub'), kind:'api',
     body:'<div class="group-t">' + t('api.url') + '</div>' +
-      '<div class="search"><input id="apiUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com/latest?base=CNY" value="' + esc(S.customApi.url) + '"></div>' +
-      '<p style="font-size:9.5px;line-height:1.7;color:var(--ink-3);margin:6px 2px 14px">' + t('api.hint') + '</p>' +
-      '<button class="btn" id="apiSave">' + t('api.save') + '</button>'
+      '<div class="search"><input id="advUrl" inputmode="url" autocomplete="off" spellcheck="false" value="' + esc(u) + '"></div>' +
+      '<div class="group-t">' + t('api.keyOpt') + '</div>' +
+      '<div class="search"><input id="advKey" type="password" autocomplete="off" value="' + esc(k) + '"></div>' +
+      '<div class="group-t">' + t('api.path') + '</div>' +
+      '<div class="search"><input id="advPath" autocomplete="off" spellcheck="false" placeholder="rates / data.rates" value="' + esc(S.customApi.path || '') + '"></div>' +
+      '<p class="api-note">' + t('api.pathHint') + '</p>' +
+      '<div class="api-err" id="advErr"></div>' +
+      '<button class="btn" id="advSave" style="margin-top:12px;width:100%">' + t('api.test') + '</button>' +
+      '<button class="btn ghost" id="advBack" style="margin-top:8px;width:100%">' + t('api.preset') + '</button>'
   });
-  $('#apiSave').addEventListener('click', () => {
-    S.customApi.url = $('#apiUrl').value.trim();
-    saveSettings(); closeSheet(); render(); toast(t('toast.saved'));
-    if(S.fiatSource === 'custom') loadRates(true);
+  const errEl = $('#advErr');
+  $('#advSave').addEventListener('click', async () => {
+    const url2 = $('#advUrl').value.trim();
+    const key2 = $('#advKey').value.trim();
+    const path2 = $('#advPath').value.trim();
+    const btn = $('#advSave');
+    errEl.classList.remove('on');
+    if(!url2){ errEl.textContent = t('api.needUrl'); errEl.classList.add('on'); return; }
+    btn.disabled = true; btn.textContent = t('api.testing');
+    try{
+      const n = await apiTrySave(url2, key2, cur, path2);
+      closeSheet(); render(); toast(t('api.ok', {n:n}));
+      loadRates(true);
+    }catch(e){
+      btn.disabled = false; btn.textContent = t('api.test');
+      errEl.textContent = apiErrMsg(e);
+      errEl.classList.add('on');
+    }
   });
+  $('#advBack').addEventListener('click', () => openApi(cur));
 }
 
 /* 导出 */
@@ -2059,37 +2294,30 @@ const FIAT_TIERS = [
    }}
 ];
 async function loadFiat(){
-  const applyFiat = (provider, map, nature, degraded) => {
+  const applyFiat = (provider, map, nature, degraded, at) => {
     const f = {};
     FIAT.forEach(c => { f[c.code] = c.cny; });
     Object.assign(f, map);
     f.CNY = '1';
     RATES.fiat = f;
-    RATES.meta.fiat = {provider, at:Date.now(), nature, degraded, error:''};
+    RATES.meta.fiat = {provider, at:(at || Date.now()), nature, degraded, error:''};
   };
-  /* 0. 自定义接口：只认地址，基准币自动识别 */
+  /* 0. 自定义接口：预设/自动探测出的路径都走这里 */
   if(S.fiatSource === 'custom' && S.customApi.url){
     try{
-      const j = await fetchJSON(S.customApi.url, 6000);
-      const src = j.rates || j.data || j;
-      const base = String(j.base || j.base_code || j.baseCurrency || j.source || 'CNY').toUpperCase();
-      const cny = Number(src && src.CNY);
-      let map;
-      if(base !== 'CNY' && isFinite(cny) && cny > 0){
-        /* 1 base = cny CNY，交叉换算出「1 币 = x CNY」 */
-        map = {};
-        Object.keys(src).forEach(k => {
-          const code = k.toUpperCase(), v = Number(src[k]);
-          if(ALL[code] && ALL[code].kind === 'fiat' && isFinite(v) && v > 0){
-            map[code] = dstr(ddiv(D(String(cny)), D(String(v)), 12), 12, true);
-          }
-        });
-        if(Object.keys(map).length < 3) throw new Error('empty');
-      }else{
-        map = invertRates(src);
+      const full = keyUrl(S.customApi.url, S.customApi.key, presetOf(S.customApi.preset).keyParam);
+      const j = await fetchJSON(full, 8000);
+      let path = S.customApi.path || '', layer = path ? getByPath(j, path) : null;
+      if(!layer || typeof layer !== 'object'){
+        const det = detectRatesLayer(j);
+        layer = det.node; path = det.path;
+        S.customApi.path = path;
+        saveSettings();
       }
-      applyFiat('Custom', map, 'live', false);
-      logLine('fiat: custom ok · base ' + base + ' · ' + Object.keys(map).length + ' pairs');
+      const map = buildFiatMap(layer);
+      const at = parseTime(detectTimeRaw(j, layer));
+      applyFiat('Custom', map, 'live', false, at);
+      logLine('fiat: custom ok · ' + path + ' · ' + Object.keys(map).length + ' pairs');
       return;
     }catch(e){ logLine('fiat: custom failed ' + e.message); }
   }
@@ -2308,6 +2536,8 @@ document.addEventListener('click', e => {
   }
   if(el.dataset.act){
     const a = el.dataset.act;
+    if(a === 'apiPreset') return openApiPresets();
+    if(a.indexOf('apiPresetPick:') === 0) return openApi(a.split(':')[1]);
     if(a === 'lang') return openLang();
     if(a === 'fiatSource') return openSource('fiat');
     if(a === 'cryptoSource') return openSource('crypto');
