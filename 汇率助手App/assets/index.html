@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#F4F0FF" />
+<title>FlowFX · 汇率助手</title>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<script>
+  (function(){
+    try{
+      var raw = localStorage.getItem('flowfx.settings');
+      var st = raw ? JSON.parse(raw) : null;
+      var theme = st && st.theme ? st.theme : 'system';
+      var dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    }catch(e){}
+  })();
+</script>
+<style>
+/* ============================================================
+   0. Token
+   ============================================================ */
+:root{
+  --brand:#5C5CFF; --brand-2:#8E7BFF; --brand-soft:#EDEDFF; --brand-ink:#4B4BE0;
+  --up:#1FB894; --down:#F2597C; --warn:#E0952F;
+  --r-xl:32px; --r-lg:26px; --r-md:20px; --r-sm:14px;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --bg:linear-gradient(168deg,#F4F0FF 0%,#EDF2FF 40%,#FBF8FF 100%);
+  --card:#FFFFFF; --card-2:#F4F4FA; --ink:#12122A; --ink-2:#6C6C86; --ink-3:#9A9AAE;
+  --line:rgba(18,18,42,.07);
+  --shadow:0 18px 40px -26px rgba(28,24,84,.45), 0 2px 8px -4px rgba(28,24,84,.10);
+  --shadow-lg:0 30px 60px -34px rgba(28,24,84,.55);
+  --nav:rgba(255,255,255,.78);
+  --chip:#F4F4FA;
+  --mask:rgba(12,10,28,.42);
+}
+html[data-theme="dark"]{
+  --brand:#8888FF; --brand-2:#A08CFF; --brand-soft:#2A2A48; --brand-ink:#C9C9FF;
+  --up:#3BD9B4; --down:#FF7B99; --warn:#EFAE4A;
+  --bg:linear-gradient(168deg,#171226 0%,#0F0F1A 46%,#0C0C15 100%);
+  --card:#1B1B28; --card-2:#252534; --ink:#F3F3FA; --ink-2:#A3A3BA; --ink-3:#6E6E88;
+  --line:rgba(255,255,255,.075);
+  --shadow:0 20px 44px -28px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.045) inset;
+  --shadow-lg:0 34px 64px -36px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.05) inset;
+  --nav:rgba(20,20,32,.8);
+  --chip:#252534;
+  --mask:rgba(4,3,10,.62);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;margin:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1100px 620px at 18% -8%, rgba(140,120,255,.30), transparent 62%),
+    radial-gradient(900px 560px at 92% 8%, rgba(90,190,255,.22), transparent 60%),
+    linear-gradient(160deg,#F6F2FF,#EDF1FF 46%,#FBF8FF);
+  color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  width:100%;
+  padding:0;overflow:hidden;
+}
+html[data-theme="dark"] body{
+  background:
+    radial-gradient(1100px 620px at 18% -8%, rgba(110,90,220,.28), transparent 62%),
+    radial-gradient(900px 560px at 92% 8%, rgba(50,120,190,.18), transparent 60%),
+    linear-gradient(160deg,#0B0A12,#08080D);
+}
+button{font-family:inherit;border:0;background:none;padding:0;color:inherit;cursor:pointer;}
+input{font-family:inherit;border:0;background:none;color:inherit;outline:none;}
+::selection{background:rgba(92,92,255,.22);}
+
+/* ============================================================
+   1. App shell
+   ============================================================ */
+.app{
+  position:relative;width:100%;max-width:430px;height:100dvh;max-height:920px;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--bg);color:var(--ink);
+  box-shadow:0 50px 90px -50px rgba(20,16,60,.6);
+}
+@media (min-width:480px){
+  .app{border-radius:40px;border:1px solid rgba(255,255,255,.5);height:min(92dvh,900px);}
+  html[data-theme="dark"] .app{border-color:rgba(255,255,255,.06);}
+}
+.views{position:relative;flex:1;min-height:0;}
+.view{
+  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  padding:calc(env(safe-area-inset-top,0px) + 18px) 0 16px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  opacity:0;pointer-events:none;transform:translateY(6px);
+  transition:opacity .28s var(--ease),transform .28s var(--ease);
+}
+.view::-webkit-scrollbar{display:none;}
+.view.on{opacity:1;pointer-events:auto;transform:none;}
+
+/* 头部 */
+.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:0 20px 14px;}
+.hd h1{margin:0;font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.02em;}
+.hd p{margin:5px 0 0;font-size:11px;font-weight:500;color:var(--ink-2);}
+.hd .spacer{flex:1;}
+
+/* ============================================================
+   2. 换算卡
+   ============================================================ */
+.convert{
+  margin:0 16px;background:var(--card);border-radius:var(--r-xl);padding:16px 18px 14px;
+  box-shadow:var(--shadow-lg);position:relative;
+}
+.cur-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;}
+.cur-chip{
+  display:flex;align-items:center;gap:8px;min-width:0;
+  padding:4px 10px 4px 4px;border-radius:999px;background:var(--card-2);
+  transition:transform .25s var(--spring);
+}
+.cur-chip:active{transform:scale(.97);}
+html[data-theme="dark"] .cur-chip{background:#25253A;}
+.av{
+  width:34px;height:34px;border-radius:50%;display:block;flex:0 0 auto;overflow:hidden;
+  background:var(--chip);box-shadow:inset 0 0 0 1px rgba(120,120,150,.18);
+}
+.av svg{display:block;width:100%;height:100%;}
+.pf{display:inline-flex;align-items:center;flex:0 0 auto;vertical-align:middle;}
+.pf .av{width:15px;height:15px;box-shadow:0 0 0 1.5px var(--card),inset 0 0 0 1px rgba(120,120,150,.2);}
+.pf .av + .av{margin-left:-5px;}
+.cur-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.cur-txt b{font-size:15px;font-weight:800;letter-spacing:-.01em;}
+.cur-txt i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px;}
+.chev{width:12px;height:12px;color:var(--ink-3);flex:0 0 auto;}
+.amount{
+  flex:1;min-width:0;text-align:right;font-size:34px;font-weight:700;letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;background:none;border:0;padding:0;color:var(--ink);
+  direction:ltr;
+}
+.amount::placeholder{color:var(--ink-3);}
+.amount.out{color:var(--brand);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;}
+.amount.sm{font-size:29px;}
+.amount.xs{font-size:23px;}
+.amount.xxs{font-size:18.5px;letter-spacing:-.03em;}
+.hr{height:1px;background:var(--line);}
+/* 分割行：细线 + 右侧互换按钮，互不压字 */
+.conv-split{display:flex;align-items:center;gap:12px;height:38px;margin:2px 0;}
+.conv-split .sline{flex:1;height:1px;background:var(--line);}
+.swap{
+  flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(150deg,#7A6BFF,#5C5CFF 60%,#4FC3FF);color:#fff;
+  box-shadow:0 10px 20px -10px rgba(92,92,255,.85);
+  transition:transform .5s var(--spring);
+}
+.swap svg{width:17px;height:17px;}
+.swap.spin{transform:rotate(180deg) scale(.92);}
+/* 汇率行：主数字下方一行黑色汇率 + 一行灰色更新时间 */
+.conv-rate{padding-top:8px;}
+.eq2{font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.01em;font-variant-numeric:tabular-nums;}
+.density{
+  position:absolute;top:8px;right:12px;height:18px;padding:0 9px;border-radius:999px;
+  background:var(--card-2);color:var(--ink-3);font-size:9px;font-weight:800;letter-spacing:.02em;
+  display:inline-flex;align-items:center;transition:background .2s var(--ease),color .2s var(--ease),transform .3s var(--spring);
+  box-shadow:inset 0 0 0 1px rgba(120,120,160,.10);
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.density.on{background:rgba(92,92,255,.12);color:var(--brand-ink);}
+html[data-theme="dark"] .density.on{background:rgba(136,136,255,.18);color:#C7C7FF;}
+.density:active{transform:scale(.93);}
+.foot{padding-top:11px;display:flex;flex-direction:column;gap:5px;}
+.eq{font-size:10px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+.eqrow{display:flex;align-items:center;gap:8px;}
+.eqrow .eq{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pairfav{
+  flex:0 0 auto;width:24px;height:24px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--ink-3);transition:color .2s var(--ease),transform .3s var(--spring);
+}
+.pairfav svg{width:15px;height:15px;}
+.pairfav.on{color:var(--brand);}
+.pairfav.on svg{fill:currentColor;}
+.pairfav:active{transform:scale(1.2);}
+.amount{transition:font-size .16s var(--ease);}
+.eq.est{margin-top:4px;font-size:10.5px;font-weight:600;color:var(--ink-3);}
+.eq.est .pct{color:var(--warn);font-weight:800;}
+.meta{font-size:10px;font-weight:500;color:var(--ink-3);display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.conv-rate .meta{margin-top:4px;}
+.meta .dotsep{width:2px;height:2px;border-radius:50%;background:currentColor;opacity:.6;}
+.meta .tag{
+  font-style:normal;font-size:9px;font-weight:700;padding:2px 6px;border-radius:6px;
+  background:var(--chg-bg,var(--chip));color:var(--ink-2);
+}
+.meta .tag.warn{background:rgba(224,149,47,.14);color:var(--warn);}
+.meta .tag.est{background:rgba(92,92,255,.12);color:var(--brand-ink);}
+
+/* 区块标题 */
+.blk{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 8px;}
+.blk .f{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--ink-2);}
+.blk .l{font-size:10.5px;font-weight:700;color:var(--brand);}
+.blk .favcur{
+  display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:var(--ink-2);
+  padding:4px 0 4px 6px;transition:color .2s var(--ease),transform .3s var(--spring);
+}
+.blk .favcur svg{width:13px;height:13px;color:var(--brand);}
+.blk .favcur.on svg{fill:currentColor;}
+.blk .favcur:active{transform:scale(.95);}
+
+/* 收藏货币对：一屏两张、左右与换算卡对齐，可横向滑动 */
+.fav-scroll{
+  display:flex;gap:10px;margin:0 16px;padding:2px 0 6px;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0;-webkit-overflow-scrolling:touch;
+}
+.fav-scroll::-webkit-scrollbar{display:none;}
+.fav-scroll .fav-card{flex:0 0 calc((100% - 10px) / 2);width:auto;min-width:0;scroll-snap-align:start;}
+.fav-scroll.single .fav-card{flex:0 0 100%;}
+.fav-card{
+  position:relative;background:var(--card);border-radius:22px;padding:14px 13px 12px;
+  box-shadow:var(--shadow);transition:transform .35s var(--spring);
+}
+.fav-card:active{transform:scale(.97);}
+.fav-card .pair{font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:.01em;display:flex;align-items:center;}
+.fav-card .pair .pf{margin-right:5px;}
+.fav-card .rate{display:block;margin-top:5px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fav-card .chg{display:inline-block;margin-top:6px;font-size:9.5px;font-weight:800;padding:3px 6px;border-radius:7px;}
+.fav-card .heart{
+  position:absolute;top:11px;right:11px;width:15px;height:15px;color:var(--ink-3);
+  transition:transform .4s var(--spring),color .25s var(--ease);
+}
+.fav-card .heart.on{color:var(--brand);}
+.fav-card .heart.on svg{fill:currentColor;}
+.fav-card .heart:active{transform:scale(1.3);}
+.chg.up{color:var(--up);background:rgba(31,184,148,.12);}
+.chg.down{color:var(--down);background:rgba(242,89,124,.12);}
+html[data-theme="dark"] .chg.up{background:rgba(59,217,180,.14);}
+html[data-theme="dark"] .chg.down{background:rgba(255,123,153,.14);}
+
+/* ============================================================
+   3. 走势卡
+   ============================================================ */
+.chart-card{
+  margin:16px 16px 0;background:var(--card);border-radius:28px;padding:16px 16px 12px;
+  box-shadow:var(--shadow);position:relative;
+}
+.cc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.cc-title{display:block;font-size:12.5px;font-weight:800;}
+.cc-pair{display:block;margin-top:3px;font-size:10px;font-weight:600;color:var(--ink-3);}
+.pr{text-align:right;flex:0 0 auto;}
+.pr b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+.pr i{display:block;margin-top:2px;font-style:normal;font-size:10px;font-weight:800;}
+.seg{display:flex;gap:2px;background:var(--card-2);border-radius:12px;padding:3px;margin:12px 0 6px;}
+.seg span{
+  flex:1;text-align:center;font-size:10.5px;font-weight:700;color:var(--ink-2);
+  padding:7px 0;border-radius:9px;transition:.28s var(--ease);cursor:pointer;user-select:none;
+}
+.seg span.on{background:var(--card);color:var(--brand);box-shadow:0 2px 6px -3px rgba(20,20,70,.35);}
+html[data-theme="dark"] .seg span.on{background:#33334A;}
+.chart-wrap{position:relative;margin-top:2px;touch-action:pan-y;}
+.chart-wrap svg{display:block;width:100%;height:118px;overflow:visible;}
+.axis{display:flex;justify-content:space-between;margin-top:4px;padding-right:2px;}
+.axis span{font-size:8.5px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+.stat{
+  display:flex;justify-content:space-between;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);
+}
+.stat span{font-size:8.5px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+.stat b{font-weight:800;color:var(--ink-2);}
+.note{margin-top:7px;font-size:8px;line-height:1.5;color:var(--ink-3);opacity:.8;}
+.tip{
+  position:absolute;pointer-events:none;opacity:0;transform:translate(-50%,-118%);
+  background:rgba(18,18,42,.92);color:#fff;border-radius:10px;padding:6px 8px;
+  font-size:9.5px;line-height:1.5;white-space:nowrap;transition:opacity .15s linear;z-index:5;
+  font-variant-numeric:tabular-nums;box-shadow:0 10px 24px -12px rgba(0,0,0,.7);
+}
+.tip b{display:block;font-size:11px;font-weight:800;}
+html[data-theme="dark"] .tip{background:rgba(58,58,84,.96);}
+
+/* ============================================================
+   4. 列表页
+   ============================================================ */
+.mk-head{padding:0 20px 10px;}
+.mk-head h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.02em;}
+.mk-head p{margin:5px 0 0;font-size:10.5px;font-weight:500;color:var(--ink-2);}
+.seg.big{margin:12px 20px 10px;padding:4px;border-radius:14px;}
+.seg.big span{font-size:11.5px;padding:9px 0;}
+.sortrow{display:flex;align-items:center;justify-content:space-between;padding:8px 22px 8px;}
+.sortrow .lb{font-size:10px;font-weight:800;color:var(--ink-3);}
+.sortrow .sorts{display:flex;gap:6px;}
+.sortrow .sorts b{
+  font-size:9.5px;font-weight:700;color:var(--ink-3);padding:4px 8px;border-radius:8px;
+  cursor:pointer;transition:.2s var(--ease);
+}
+.sortrow .sorts b.on{color:var(--brand);background:var(--brand-soft);}
+.list{margin:0 16px;background:var(--card);border-radius:24px;padding:4px 14px;box-shadow:var(--shadow);}
+.row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--line);}
+.row:first-child{border-top:0;}
+.row .av{width:32px;height:32px;font-size:12px;}
+.row .mid{flex:1;min-width:0;}
+.row .mid b{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;}
+.row .mid b i{font-style:normal;font-size:9px;font-weight:500;color:var(--ink-3);}
+.row .mid .sub{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:8.5px;color:var(--ink-3);}
+.row .val{text-align:right;flex:0 0 auto;}
+.row .val b{display:block;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;}
+.row .val i{display:block;margin-top:2px;font-style:normal;font-size:8.5px;font-weight:800;}
+.row .star,
+.fav-item .star{
+  width:26px;height:26px;flex:0 0 auto;display:grid;place-items:center;color:var(--ink-3);
+  transition:transform .3s var(--spring),color .2s;
+}
+.row .star svg,
+.fav-item .star svg{width:14px;height:14px;}
+.row .star.on,
+.fav-item .star.on{color:var(--brand);}
+.row .star.on svg,
+.fav-item .star.on svg{fill:currentColor;}
+.row .star:active,
+.fav-item .star:active{transform:scale(1.25);}
+.empty{padding:40px 20px;text-align:center;color:var(--ink-3);font-size:12px;line-height:1.9;}
+.empty b{display:block;color:var(--ink-2);font-size:13px;margin-bottom:4px;}
+
+/* ============================================================
+   5. 收藏页
+   ============================================================ */
+.chips-row{display:flex;gap:7px;padding:2px 20px 12px;overflow-x:auto;scrollbar-width:none;}
+.chips-row::-webkit-scrollbar{display:none;}
+.pill{
+  flex:0 0 auto;font-size:10.5px;font-weight:700;padding:7px 12px;border-radius:999px;
+  background:var(--chip);color:var(--ink-2);transition:.22s var(--ease);
+}
+.pill.on{background:var(--brand);color:#fff;box-shadow:0 8px 16px -10px rgba(92,92,255,.9);}
+.fav-item{display:flex;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line);}
+.fav-item:first-child{border-top:0;}
+.fav-item .handle{width:16px;color:var(--ink-3);flex:0 0 auto;cursor:grab;}
+.fav-item .handle svg{width:13px;height:13px;}
+.fav-item .mid{flex:1;min-width:0;}
+.fav-item .mid b{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;}
+.fav-item .mid .sub{margin-top:3px;font-size:9px;color:var(--ink-3);display:flex;gap:6px;align-items:center;}
+.fav-item .val{text-align:right;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;}
+.fav-item .val i{display:block;font-style:normal;font-size:8.5px;font-weight:800;margin-top:2px;}
+.fav-item.drag{opacity:.5;}
+.fav-item.over{box-shadow:0 -2px 0 var(--brand);}
+.kind{font-size:8px;font-weight:800;padding:2px 5px;border-radius:5px;background:var(--chip);color:var(--ink-3);}
+.kind.cross{background:rgba(92,92,255,.13);color:var(--brand-ink);}
+
+/* ============================================================
+   6. 设置页
+   ============================================================ */
+.grp{padding:0 16px 14px;}
+.grp > .t{margin:0 0 7px 5px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);}
+.card{background:var(--card);border-radius:22px;padding:2px 15px;box-shadow:var(--shadow);}
+.srow{display:flex;align-items:center;gap:11px;padding:13px 0;border-top:1px solid var(--line);}
+.srow:first-child{border-top:0;}
+.srow .ico{
+  width:27px;height:27px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+  font-size:11px;font-weight:800;background:var(--chip);color:var(--ink-2);
+}
+.srow .mid{flex:1;min-width:0;}
+.srow .mid b{display:block;font-size:11.5px;font-weight:700;}
+.srow .mid span{display:block;margin-top:2px;font-size:8.5px;color:var(--ink-3);line-height:1.45;}
+.srow .rv{font-size:9.5px;font-weight:600;color:var(--ink-3);display:flex;align-items:center;gap:4px;flex:0 0 auto;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.srow .rv.brand{color:var(--brand);font-weight:800;}
+.srow.link:active{background:var(--card-2);}
+.seg.theme{margin:9px 0 10px;}
+.seg.theme span{font-size:10px;padding:8px 0;}
+.switch{
+  width:36px;height:21px;border-radius:99px;background:var(--card-2);position:relative;flex:0 0 auto;
+  transition:background .25s var(--ease);
+}
+.switch::after{
+  content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .28s var(--spring);
+}
+.switch.on{background:var(--brand);}
+.switch.on::after{transform:translateX(15px);}
+.ver{text-align:center;font-size:8.5px;color:var(--ink-3);padding:4px 0 22px;}
+
+/* ============================================================
+   7. Tabbar / Sheet / Toast
+   ============================================================ */
+.tabbar{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;
+  padding:9px 10px calc(env(safe-area-inset-bottom,0px) + 12px);
+  background:var(--nav);backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-top:1px solid var(--line);
+}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-3);font-size:8.5px;font-weight:700;transition:color .2s;}
+.tab svg{width:19px;height:19px;}
+.tab.on{color:var(--brand);}
+
+.mask{
+  position:absolute;inset:0;z-index:70;background:var(--mask);
+  opacity:0;pointer-events:none;transition:opacity .3s var(--ease);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+.mask.on{opacity:1;pointer-events:auto;}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:71;max-height:82%;
+  background:var(--card);border-radius:30px 30px 0 0;padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 14px);
+  transform:translateY(101%);transition:transform .42s cubic-bezier(.34,1.28,.64,1);
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -20px 50px -30px rgba(10,8,30,.8);
+}
+.sheet.on{transform:translateY(0);}
+.sheet .grab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 10px;flex:0 0 auto;}
+.sheet .sh{display:flex;align-items:flex-start;justify-content:space-between;padding:6px 20px 12px;flex:0 0 auto;}
+.sheet .sh b{font-size:15px;font-weight:800;}
+.sheet .sh p{margin:4px 0 0;font-size:10px;color:var(--ink-3);}
+.sheet .x{width:26px;height:26px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;color:var(--ink-3);flex:0 0 auto;}
+.sheet .x svg{width:12px;height:12px;}
+.sheet .body{flex:1;min-height:0;overflow-y:auto;padding:0 20px 4px;scrollbar-width:none;}
+.sheet .body::-webkit-scrollbar{display:none;}
+.search{
+  display:flex;align-items:center;gap:8px;background:var(--card-2);border-radius:14px;
+  padding:11px 12px;margin-bottom:10px;
+}
+.search svg{width:14px;height:14px;color:var(--ink-3);flex:0 0 auto;}
+.search input{flex:1;font-size:12px;min-width:0;}
+.pick{display:flex;align-items:center;gap:11px;padding:11px 4px;border-radius:12px;}
+.pick:active{background:var(--card-2);}
+.pick .mid{flex:1;min-width:0;}
+.pick .mid b{font-size:12.5px;font-weight:800;display:block;}
+.pick .mid span{display:block;margin-top:2px;font-size:9px;color:var(--ink-3);}
+.pick .chk{color:var(--brand);font-weight:800;font-size:12px;}
+.sheet .group-t{font-size:9px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);padding:12px 4px 4px;}
+
+.toast{
+  position:absolute;left:50%;bottom:96px;transform:translate(-50%,14px);
+  background:rgba(18,18,42,.94);color:#fff;font-size:11px;font-weight:600;
+  padding:9px 14px;border-radius:12px;opacity:0;pointer-events:none;
+  transition:.3s var(--ease);z-index:90;max-width:82%;text-align:center;line-height:1.5;
+}
+html[data-theme="dark"] .toast{background:rgba(58,58,84,.96);}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+
+/* 汇率卡细节 */
+.convert .cur-row{padding-right:0;}
+.convert .cur-row .amount{padding-right:2px;overflow:hidden;white-space:nowrap;}
+.cur-chip{border-radius:14px;}
+.hd .rv{font-size:10px;font-weight:800;color:var(--brand);padding-top:6px;flex:0 0 auto;}
+.fav-item .handle{touch-action:none;}
+
+/* 按钮 / 代码块 */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:13px 14px;border-radius:16px;background:var(--brand);color:#fff;
+  font-size:12px;font-weight:800;transition:transform .2s var(--spring);flex:1;
+}
+.btn:active{transform:scale(.97);}
+.btn svg{width:14px;height:14px;}
+.btn.ghost{background:var(--card-2);color:var(--ink-2);}
+.btn-row{display:flex;gap:8px;margin-top:12px;}
+.pre{
+  white-space:pre-wrap;word-break:break-all;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:9px;line-height:1.65;background:var(--card-2);border-radius:14px;
+  padding:12px;max-height:280px;overflow:auto;color:var(--ink-2);margin:6px 0 0;
+}
+
+/* diff 预览表 */
+.diff{margin-top:6px;border-radius:14px;overflow:hidden;border:1px solid var(--line);}
+.diff .dr{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font-size:10.5px;border-top:1px solid var(--line);}
+.diff .dr:first-child{border-top:0;}
+.diff .dr b{font-weight:700;}
+.diff .dr span{color:var(--ink-3);}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <main class="views">
+    <section class="view" id="view-convert"></section>
+    <section class="view" id="view-markets"></section>
+    <section class="view" id="view-favs"></section>
+    <section class="view" id="view-settings"></section>
+  </main>
+  <nav class="tabbar" id="tabbar"></nav>
+  <div class="mask" id="mask"></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+'use strict';
+/* ============================================================================
+   A. 常量与工具
+   ============================================================================ */
+const LS_KEY = 'flowfx.settings';
+const LS_FAV = 'flowfx.favs';
+const APP_VER = '1.7.0 (build 108)';
+
+/* 法币：price = 1 单位该币 = 多少 CNY（快照，联网后会被真实数据覆盖） */
+const FIAT = [
+  {code:'CNY', sym:'¥',  color:'#E8503A', name:{'zh-Hans':'人民币','zh-Hant':'人民幣',en:'Chinese Yuan',ja:'人民元'}, cny:'1'},
+  {code:'USD', sym:'$',  color:'#2E7D5B', name:{'zh-Hans':'美元','zh-Hant':'美元',en:'US Dollar',ja:'米ドル'}, cny:'7.0812'},
+  {code:'EUR', sym:'€',  color:'#5B5BD6', name:{'zh-Hans':'欧元','zh-Hant':'歐元',en:'Euro',ja:'ユーロ'}, cny:'7.7420'},
+  {code:'JPY', sym:'¥',  color:'#E0526B', name:{'zh-Hans':'日元','zh-Hant':'日圓',en:'Japanese Yen',ja:'円'}, cny:'0.041593'},
+  {code:'GBP', sym:'£',  color:'#8A6A2F', name:{'zh-Hans':'英镑','zh-Hant':'英鎊',en:'Pound Sterling',ja:'英ポンド'}, cny:'9.0415'},
+  {code:'HKD', sym:'$',  color:'#C0562F', name:{'zh-Hans':'港币','zh-Hant':'港幣',en:'HK Dollar',ja:'香港ドル'}, cny:'0.9082'},
+  {code:'AUD', sym:'$',  color:'#1F8A70', name:{'zh-Hans':'澳元','zh-Hant':'澳幣',en:'AU Dollar',ja:'豪ドル'}, cny:'4.6120'},
+  {code:'CAD', sym:'C$', color:'#B23B3B', name:{'zh-Hans':'加元','zh-Hant':'加幣',en:'CA Dollar',ja:'カナダドル'}, cny:'5.1024'},
+  {code:'CHF', sym:'₣',  color:'#B03A2E', name:{'zh-Hans':'瑞士法郎','zh-Hant':'瑞士法郎',en:'Swiss Franc',ja:'スイスフラン'}, cny:'8.0412'},
+  {code:'SGD', sym:'S$', color:'#2B6CB0', name:{'zh-Hans':'新加坡元','zh-Hant':'新加坡幣',en:'SG Dollar',ja:'シンガポールドル'}, cny:'5.2810'}
+];
+
+/* 加密：price = 1 单位 = 多少 USDT（快照） */
+const CRYPTO = [
+  {code:'BTC',  sym:'₿', color:'#F7931A', name:{'zh-Hans':'比特币','zh-Hant':'比特幣',en:'Bitcoin',ja:'ビットコイン'},  usdt:'96420', chg:'1.24'},
+  {code:'ETH',  sym:'Ξ', color:'#627EEA', name:{'zh-Hans':'以太坊','zh-Hant':'以太幣',en:'Ethereum',ja:'イーサリアム'}, usdt:'3380.5', chg:'0.86'},
+  {code:'USDT', sym:'₮', color:'#26A17B', name:{'zh-Hans':'泰达币','zh-Hant':'泰達幣',en:'Tether',ja:'テザー'},     usdt:'1', chg:'0.01'},
+  {code:'BNB',  sym:'B', color:'#F3BA2F', name:{'zh-Hans':'币安币','zh-Hant':'幣安幣',en:'BNB',ja:'BNB'},          usdt:'690.4', chg:'-0.42'},
+  {code:'SOL',  sym:'◎', color:'#14F195', name:{'zh-Hans':'索拉纳','zh-Hant':'索拉納',en:'Solana',ja:'ソラナ'},     usdt:'210.7', chg:'2.10'},
+  {code:'XRP',  sym:'✕', color:'#23292F', name:{'zh-Hans':'瑞波币','zh-Hant':'瑞波幣',en:'XRP',ja:'XRP'},          usdt:'2.281', chg:'-1.02'},
+  {code:'DOGE', sym:'Ð', color:'#C2A633', name:{'zh-Hans':'狗狗币','zh-Hant':'狗狗幣',en:'Dogecoin',ja:'ドージコイン'}, usdt:'0.3921', chg:'3.44'},
+  {code:'ADA',  sym:'₳', color:'#0033AD', name:{'zh-Hans':'艾达币','zh-Hant':'艾達幣',en:'Cardano',ja:'カルダノ'},   usdt:'1.052', chg:'-0.28'}
+];
+
+const ALL = {};
+FIAT.forEach(c => ALL[c.code] = Object.assign({kind:'fiat'}, c));
+CRYPTO.forEach(c => ALL[c.code] = Object.assign({kind:'crypto'}, c));
+
+/* ---------- 定点数：全链路 BigInt，禁止 Number 参与汇率计算 ---------- */
+function D(str){
+  let s = String(str == null ? '' : str).trim().replace(/[,\s]/g, '');
+  if(!s || s === '-' || s === '.') return {v:0n, s:0};
+  let neg = false;
+  if(s[0] === '-'){ neg = true; s = s.slice(1); }
+  if(!/^\d*(\.\d*)?$/.test(s)) return {v:0n, s:0};
+  const parts = s.split('.');
+  const ip = parts[0] || '0', fp = parts[1] || '';
+  const v = BigInt(ip + fp) || 0n;
+  return {v: neg ? -v : v, s: fp.length};
+}
+function dpow(n){ return 10n ** BigInt(n); }
+function dmul(a, b){ return {v:a.v * b.v, s:a.s + b.s}; }
+function ddiv(a, b, scale){
+  if(b.v === 0n) return {v:0n, s:scale};
+  const num = a.v * dpow(scale + b.s);
+  const den = b.v * dpow(a.s);
+  let q = num / den, r = num % den;
+  const an = r < 0n ? -r : r, ad = den < 0n ? -den : den;
+  if(an * 2n >= ad) q += (num < 0n ? -1n : 1n);
+  return {v:q, s:scale};
+}
+function dround(x, dp){
+  if(x.s === dp) return x;
+  if(x.s < dp) return {v: x.v * dpow(dp - x.s), s: dp};
+  const d = dpow(x.s - dp), q = x.v / d, r = x.v % d;
+  const an = r < 0n ? -r : r;
+  return {v: q + (an * 2n >= d ? (x.v < 0n ? -1n : 1n) : 0n), s: dp};
+}
+function dstr(x, dp, trim){
+  const y = dround(x, dp);
+  const neg = y.v < 0n;
+  let s = (neg ? -y.v : y.v).toString();
+  if(dp > 0){
+    s = s.padStart(dp + 1, '0');
+    let ip = s.slice(0, s.length - dp), fp = s.slice(s.length - dp);
+    if(trim) fp = fp.replace(/0+$/, '');
+    s = fp ? ip + '.' + fp : ip;
+  }
+  return (neg ? '-' : '') + s;
+}
+function group(str){
+  const [i, f] = String(str).split('.');
+  const g = i.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return f !== undefined ? g + '.' + f : g;
+}
+/* 金额字号自适应：位数越多字越小，保证不会压到互换按钮 */
+function amtCls(s){
+  const n = String(s).length;
+  return n > 13 ? ' xxs' : n > 11 ? ' xs' : n > 9 ? ' sm' : '';
+}
+/* 计算器式连续缩放：在可用宽度内取最大字号（二分，最多 7 次测量） */
+/* 用隐藏 span 量文字宽度：input/button 的 scrollWidth 会被自身内部滚动钳住，量不准 */
+function measureText(el, text, size){
+  let span = window.__fitSpan;
+  if(!span){
+    span = document.createElement('span');
+    span.style.cssText = 'position:absolute;left:-99999px;top:0;white-space:pre;visibility:hidden;pointer-events:none;';
+    document.body.appendChild(span);
+    window.__fitSpan = span;
+  }
+  const cs = getComputedStyle(el);
+  const baseFs = parseFloat(cs.fontSize) || 16;
+  const lsEm = (parseFloat(cs.letterSpacing) || 0) / baseFs;
+  span.style.fontFamily = cs.fontFamily;
+  span.style.fontWeight = cs.fontWeight;
+  span.style.fontVariantNumeric = cs.fontVariantNumeric;
+  span.style.letterSpacing = (lsEm * size) + 'px';
+  span.style.fontSize = size + 'px';
+  span.textContent = text || '0';
+  return span.getBoundingClientRect().width;
+}
+function fitAmount(el){
+  if(!el || !el.clientWidth) return;
+  const max = 34, min = 11;
+  const isInput = el.tagName === 'INPUT';
+  const text = isInput ? el.value : el.textContent;
+  const avail = el.clientWidth - (isInput ? 6 : 0);
+  el.style.fontSize = max + 'px';
+  if(measureText(el, text, max) <= avail) return;
+  let lo = min, hi = max;
+  for(let i = 0; i < 8; i++){
+    const mid = (lo + hi) / 2;
+    if(measureText(el, text, mid) > avail) hi = mid; else lo = mid;
+  }
+  el.style.fontSize = Math.floor(lo * 10) / 10 + 'px';
+}
+function trimNum(str){
+  if(str.indexOf('.') < 0) return str;
+  return str.replace(/0+$/, '').replace(/\.$/, '');
+}
+/* 简洁模式：≥100 取整；<100 保留 2 位（<1 保留 4 位）；统一去掉尾随零 */
+function compactAmount(str){
+  const x = D(str);
+  if(x.v === 0n) return '0';
+  const abs = x.v < 0n ? -x.v : x.v;
+  const one = dpow(x.s);
+  const dp = abs >= 100n * one ? 0 : abs >= one ? 2 : 4;
+  let out = dstr(x, dp, true);
+  if(out === '0' || out === '-0') out = dstr(x, 8, true);   // 极小金额别吞成 0
+  return out;
+}
+function displayAmount(str){
+  return UI.compact ? compactAmount(str) : String(str);
+}
+/* 行情 / 走势里的小数字：简洁模式同样收缩，精确模式给原始精度 */
+function fmtRateNum(num, dp){
+  const s = numDec(num, dp);
+  return UI.compact ? compactAmount(s) : trimNum(s);
+}
+/* 输入框归一化：100.00 → 100、007 → 7 */
+function normAmount(v){
+  v = String(v == null ? '' : v).replace(/[^\d.]/g, '');
+  const i = v.indexOf('.');
+  if(i >= 0){
+    v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '');
+    v = v.replace(/0+$/, '').replace(/\.$/, '');
+  }
+  v = v.replace(/^0+(?=\d)/, '');
+  return v === '' ? '0' : v;
+}
+/* 仅供图表坐标/统计用的显示转换（不参与汇率计算） */
+function numDec(x, dp){
+  if(!isFinite(x)) return '0';
+  return x.toFixed(Math.min(12, Math.max(0, dp)));
+}
+
+/* 单位价值（统一折算到 CNY，用于交叉汇率；不提前舍入，40 位守卫） */
+function unitCNY(code, rates){
+  const c = ALL[code];
+  if(!c) return D('0');
+  if(c.kind === 'fiat'){
+    const raw = rates.fiat[code];
+    return raw ? D(raw) : D(c.cny);
+  }
+  const usdt = rates.crypto[code] || c.usdt;
+  const usdCny = rates.fiat.USD || '7.0812';
+  return dmul(D(usdt), D(usdCny));   // USDT 价格 × USD/CNY
+}
+function pairRate(from, to, rates){
+  return ddiv(unitCNY(from, rates), unitCNY(to, rates), 40);
+}
+function convertAmount(amountStr, from, to, rates, dp, trim){
+  const amt = D(amountStr);
+  const rate = pairRate(from, to, rates);
+  return dstr(dmul(amt, rate), dp, !!trim);
+}
+
+/* ---------- 状态 ---------- */
+const DEFAULT_SETTINGS = {
+  theme:'system', lang:'zh-Hans',
+  fiatSource:'frankfurter', cryptoSource:'binance',
+  precision:{mode:'auto', fiat:6, crypto:8, trim:true},
+  markup:{on:false, pct:'1.2'},
+  customApi:{url:'', key:'', mask:true},
+  lastUpdated:null
+};
+let S = Object.assign({}, DEFAULT_SETTINGS);
+let RATES = {
+  fiat:{}, crypto:{},
+  meta:{fiat:{provider:'snapshot', at:null, nature:'demo', degraded:false}, crypto:{provider:'snapshot', at:null, nature:'demo', degraded:false}}
+};
+let UI = {
+  tab:'convert',
+  from:'JPY', to:'CNY', amount:'100000',
+  range:'1M',
+  marketTab:'fiat', sort:'code', sortDir:1,
+  favFilter:'all',
+  compact:true,
+  editing:false
+};
+let FAVS = [
+  {id:'f:cny:jpy', base:'JPY', quote:'CNY', order:0},
+  {id:'f:cny:usd', base:'USD', quote:'CNY', order:1},
+  {id:'c:usdt:btc', base:'BTC', quote:'USDT', order:2},
+  {id:'f:cny:eur', base:'EUR', quote:'CNY', order:3}
+];
+
+/* ---------- 存储 ---------- */
+function loadSettings(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){
+      const st = JSON.parse(raw);
+      S = Object.assign({}, DEFAULT_SETTINGS, st);
+      S.precision = Object.assign({}, DEFAULT_SETTINGS.precision, st.precision || {});
+      S.markup = Object.assign({}, DEFAULT_SETTINGS.markup, st.markup || {});
+      S.customApi = Object.assign({}, DEFAULT_SETTINGS.customApi, st.customApi || {});
+    }
+  }catch(e){}
+  try{
+    const f = JSON.parse(localStorage.getItem(LS_FAV) || 'null');
+    if(Array.isArray(f) && f.length) FAVS = f;
+  }catch(e){}
+}
+function saveSettings(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){}
+}
+function saveFavs(){
+  try{ localStorage.setItem(LS_FAV, JSON.stringify(FAVS)); }catch(e){}
+}
+function saveUi(){
+  try{ localStorage.setItem('flowfx.ui', JSON.stringify({from:UI.from, to:UI.to, amount:UI.amount, range:UI.range, compact:UI.compact})); }catch(e){}
+}
+function loadUi(){
+  try{
+    const u = JSON.parse(localStorage.getItem('flowfx.ui') || 'null');
+    if(u && ALL[u.from] && ALL[u.to]){ UI.from = u.from; UI.to = u.to; }
+    if(u && u.amount) UI.amount = String(u.amount);
+    if(u && RANGES[u.range]) UI.range = u.range;
+    if(u && typeof u.compact === 'boolean') UI.compact = u.compact;
+  }catch(e){}
+}
+
+/* ---------- i18n ---------- */
+let DICT = {};
+function t(k, vars){
+  const d = DICT[S.lang] || DICT['zh-Hans'] || {};
+  let s = d[k];
+  if(s === undefined) s = (DICT['zh-Hans'] || {})[k];
+  if(s === undefined) s = k;
+  if(vars) Object.keys(vars).forEach(v => { s = s.replace(new RegExp('\\{' + v + '\\}', 'g'), vars[v]); });
+  return s;
+}
+function nameOf(code){
+  const c = ALL[code];
+  if(!c) return code;
+  return (c.name && (c.name[S.lang] || c.name['zh-Hans'])) || code;
+}
+function dpOf(code){
+  const c = ALL[code];
+  if(!c) return 6;
+  if(S.precision.mode === 'custom'){
+    return c.kind === 'crypto' ? +S.precision.crypto : +S.precision.fiat;
+  }
+  return c.kind === 'crypto' ? 8 : 6;
+}
+function pairDp(a, b){
+  const ca = ALL[a], cb = ALL[b];
+  if(!ca || !cb) return 6;
+  if(ca.kind === 'crypto' || cb.kind === 'crypto') return dpOf('BTC');
+  return dpOf('USD');
+}
+
+/* ---------- 小工具 ---------- */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => [...document.querySelectorAll(sel)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function nowLabel(d){
+  const x = d || new Date();
+  const p = n => String(n).padStart(2, '0');
+  return p(x.getMonth()+1) + '-' + p(x.getDate()) + ' ' + p(x.getHours()) + ':' + p(x.getMinutes());
+}
+function natureLabel(n){
+  return {live:t('nature.live'), daily:t('nature.daily'), weekly:t('nature.weekly'), demo:t('nature.demo')}[n] || t('nature.demo');
+}
+let toastTimer;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('on'), 1800);
+}
+function vibrate(ms){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} }
+/* ============================================================================
+   B. 文案（四语）
+   ============================================================================ */
+DICT['zh-Hans'] = {
+  'nav.convert':'换算','nav.markets':'行情','nav.favs':'收藏','nav.settings':'设置',
+  'home.title':'汇率换算','home.sub':'中间价 · 自动更新',
+  'home.fav':'常用货币对','home.manage':'管理','home.trend':'汇率走势','home.favCur':'收藏当前','time.updated':'更新',
+  'range.1d':'1日','range.1w':'1周','range.1m':'1月','range.3m':'3月','range.6m':'6月','range.1y':'1年',
+  'stat.high':'高','stat.low':'低','stat.avg':'均','stat.amp':'振幅',
+  'nature.live':'实时','nature.daily':'日更','nature.weekly':'周更','nature.demo':'演示',
+  'meta.degraded':'已降级','meta.viaUsdt':'经由 USDT 中转','meta.estimate':'含 {p}% 加点估算',
+  'density.compact':'简洁','density.exact':'精确','toast.densityCompact':'已切换为简洁模式','toast.densityExact':'已切换为精确模式',
+  'set.display':'数字显示','set.displayHint':'简洁：大额取整，小额留 2–4 位',
+  'mk.title':'汇率行情','mk.sub':'{n} 个法币 · {m} 个加密','mk.fiat':'法币','mk.crypto':'虚拟货币',
+  'mk.allFiat':'全部法币','mk.allCrypto':'全部加密','mk.sort':'排序',
+  'sort.code':'代码','sort.price':'价格','sort.chg':'涨跌幅',
+  'search.placeholder':'搜索代码或名称','search.fiat':'法币','search.crypto':'虚拟货币','search.none':'没有匹配的币种',
+  'fav.title':'我的收藏','fav.sub':'拖动排序 · 随 JSON 一起导出',
+  'fav.all':'全部','fav.fiat':'法币','fav.crypto':'加密','fav.cross':'跨类',
+  'fav.empty':'还没有收藏','fav.emptyHint':'在首页点爱心，或去行情页点星标添加。',
+  'fav.done':'完成','fav.edit':'编辑','fav.pairs':'组',
+  'set.title':'设置','set.sub':'数据、外观与偏好',
+  'set.appearance':'外观','set.themeSystem':'跟随系统','set.light':'浅色','set.dark':'深色',
+  'set.themeHint':'切换后立即生效，并写入本地。',
+  'set.sources':'数据源','set.fiatSource':'法币数据源','set.cryptoSource':'加密数据源',
+  'set.customApi':'自定义 API','set.notset':'未配置','set.builtin':'内置',
+  'set.precision':'精度','set.precisionAuto':'自动','set.precisionValue':'法币 {a} 位 · 加密 {b} 位',
+  'set.trimOff':'补零显示','set.trimOn':'不补零（源精度不足时如实显示）',
+  'set.language':'语言','set.data':'数据',
+  'set.langSub':'界面语言 · 日期与数字格式','set.precisionManual':'手动小数位',
+  'api.short':'支持自建 JSON 汇率接口','exp.masked':'API Key 已脱敏',
+  'src.official':'官方','src.free':'免 Key','src.needkey':'需 Key','src.primary':'主源','src.backup':'备用','src.custom':'自建',
+  'srcn.ecb':'ECB（欧洲央行）','srcd.ecb':'欧洲央行官方发布的欧元参考汇率',
+  'srcn.frank':'Frankfurter（欧洲央行）','srcd.frank':'欧洲央行汇率的开源镜像，免 Key',
+  'srcn.fred':'FRED（美联储）','srcd.fred':'美联储圣路易斯分行经济数据库，需 Key',
+  'srcn.erapi':'ExchangeRate-API（央行汇总）','srcd.erapi':'汇总多国央行与市场汇率，免 Key',
+  'srcn.cdn':'CDN（日更快照）','srcd.cdn':'社区维护的每日汇率快照，免费兜底',
+  'srcn.custom':'自定义 API','srcd.custom':'你自己的汇率接口，返回 JSON',
+  'srcn.binance':'Binance（币安）','srcd.binance':'币安交易所现货 24 小时行情',
+  'srcn.paprika':'CoinPaprika（聚合）','srcd.paprika':'聚合各交易所价格与成交量',
+  'srcn.lore':'CoinLore（聚合）','srcd.lore':'免费行情聚合，覆盖前 100 币种',
+  'srcn.gecko':'CoinGecko（聚合）','srcd.gecko':'CoinGecko Demo，需 Key 且限速',
+  'srcn.snap':'内置快照','srcd.snap':'离线时使用的演示数据',
+  'set.import':'导入','set.exportJson':'导出','set.exportCsv':'导出 CSV',
+  'set.diag':'诊断与日志','set.markup':'手动加点估算','set.markupSub':'+{p}% · 仅本机显示',
+  'mk.estimate':'加点估算',
+  'demo.chart':'走势为演示曲线，接入历史行情后自动替换','demo.chg':'涨跌幅为区间演示值，仅作界面示意',
+  'set.about':'关于','set.version':'版本',
+  'pick.title':'选择货币','pick.close':'关闭','pick.fiat':'法币','pick.crypto':'虚拟货币',
+  'api.title':'自定义 API','api.url':'接口地址','api.key':'API Key','api.save':'保存',
+  'api.hint':'仅支持返回 JSON 的汇率接口；Key 只存在本机，导出时默认脱敏。',
+  'imp.title':'导入预览','imp.confirm':'确认导入','imp.cancel':'取消',
+  'imp.invalid':'文件格式不正确，需要 FlowFX 导出的 JSON 或 CSV',
+  'imp.keys':'将恢复 {n} 项设置、{m} 个收藏','imp.csvOnly':'仅导入 {m} 个收藏（CSV）',
+  'diag.title':'诊断与日志','diag.fiat':'法币源','diag.crypto':'加密源','diag.cache':'缓存',
+  'common.cancel':'取消','common.done':'完成','common.save':'保存','common.delete':'删除','common.copy':'复制',
+  'set.theme':'主题',
+  'toast.copied':'已复制','toast.favAdded':'已收藏','toast.favRemoved':'已取消收藏',
+  'toast.exported':'已导出','toast.imported':'导入完成','toast.saved':'已保存',
+  'toast.updated':'汇率已更新','toast.failed':'更新失败，继续使用缓存','toast.copiedResult':'结果已复制'
+};
+DICT['zh-Hant'] = {
+  'nav.convert':'換算','nav.markets':'行情','nav.favs':'收藏','nav.settings':'設定',
+  'home.title':'匯率換算','home.sub':'中間價 · 自動更新',
+  'home.fav':'常用貨幣對','home.manage':'管理','home.trend':'匯率走勢','home.favCur':'收藏當前','time.updated':'更新',
+  'range.1d':'1日','range.1w':'1週','range.1m':'1月','range.3m':'3月','range.6m':'6月','range.1y':'1年',
+  'stat.high':'高','stat.low':'低','stat.avg':'均','stat.amp':'振幅',
+  'nature.live':'即時','nature.daily':'日更','nature.weekly':'週更','nature.demo':'示範',
+  'meta.degraded':'已降級','meta.viaUsdt':'經由 USDT 中轉','meta.estimate':'含 {p}% 加點估算',
+  'density.compact':'簡潔','density.exact':'精確','toast.densityCompact':'已切換為簡潔模式','toast.densityExact':'已切換為精確模式',
+  'set.display':'數字顯示','set.displayHint':'簡潔：大額取整，小額留 2–4 位',
+  'mk.title':'匯率行情','mk.sub':'{n} 個法幣 · {m} 個加密','mk.fiat':'法幣','mk.crypto':'虛擬貨幣',
+  'mk.allFiat':'全部法幣','mk.allCrypto':'全部加密','mk.sort':'排序',
+  'sort.code':'代碼','sort.price':'價格','sort.chg':'漲跌幅',
+  'search.placeholder':'搜尋代碼或名稱','search.fiat':'法幣','search.crypto':'虛擬貨幣','search.none':'沒有符合的幣種',
+  'fav.title':'我的收藏','fav.sub':'拖曳排序 · 隨 JSON 一起匯出',
+  'fav.all':'全部','fav.fiat':'法幣','fav.crypto':'加密','fav.cross':'跨類',
+  'fav.empty':'還沒有收藏','fav.emptyHint':'在首頁點愛心，或去行情頁點星標加入。',
+  'fav.done':'完成','fav.edit':'編輯','fav.pairs':'組',
+  'set.title':'設定','set.sub':'資料、外觀與偏好',
+  'set.appearance':'外觀','set.themeSystem':'跟隨系統','set.light':'淺色','set.dark':'深色',
+  'set.themeHint':'切換後立即生效，並寫入本機。',
+  'set.sources':'資料來源','set.fiatSource':'法幣資料來源','set.cryptoSource':'加密資料來源',
+  'set.customApi':'自訂 API','set.notset':'未設定','set.builtin':'內建',
+  'set.precision':'精確度','set.precisionAuto':'自動','set.precisionValue':'法幣 {a} 位 · 加密 {b} 位',
+  'set.trimOff':'補零顯示','set.trimOn':'不補零（來源精度不足時如實顯示）',
+  'set.language':'語言','set.data':'資料',
+  'set.langSub':'介面語言 · 日期與數字格式','set.precisionManual':'手動小數位',
+  'api.short':'支援自建 JSON 匯率介面','exp.masked':'API Key 已去識別化',
+  'src.official':'官方','src.free':'免 Key','src.needkey':'需 Key','src.primary':'主源','src.backup':'備用','src.custom':'自建',
+  'srcn.ecb':'ECB（歐洲央行）','srcd.ecb':'歐洲央行官方發布的歐元參考匯率',
+  'srcn.frank':'Frankfurter（歐洲央行）','srcd.frank':'歐洲央行匯率的開源鏡像，免 Key',
+  'srcn.fred':'FRED（美聯準）','srcd.fred':'美聯準聖路易斯分行經濟資料庫，需 Key',
+  'srcn.erapi':'ExchangeRate-API（央行彙總）','srcd.erapi':'彙總多國央行與市場匯率，免 Key',
+  'srcn.cdn':'CDN（每日快照）','srcd.cdn':'社群維護的每日匯率快照，免費備援',
+  'srcn.custom':'自訂 API','srcd.custom':'你自己的匯率介面，回傳 JSON',
+  'srcn.binance':'Binance（幣安）','srcd.binance':'幣安交易所現貨 24 小時行情',
+  'srcn.paprika':'CoinPaprika（聚合）','srcd.paprika':'聚合各交易所價格與成交量',
+  'srcn.lore':'CoinLore（聚合）','srcd.lore':'免費行情聚合，涵蓋前 100 幣種',
+  'srcn.gecko':'CoinGecko（聚合）','srcd.gecko':'CoinGecko Demo，需 Key 且限速',
+  'srcn.snap':'內建快照','srcd.snap':'離線時使用的示範資料',
+  'set.import':'匯入','set.exportJson':'匯出','set.exportCsv':'匯出 CSV',
+  'set.diag':'診斷與日誌','set.markup':'手動加點估算','set.markupSub':'+{p}% · 僅本機顯示',
+  'mk.estimate':'加點估算',
+  'demo.chart':'走勢為示範曲線，接入歷史行情後自動替換','demo.chg':'漲跌幅為區間示範值，僅作介面示意',
+  'set.about':'關於','set.version':'版本',
+  'pick.title':'選擇貨幣','pick.close':'關閉','pick.fiat':'法幣','pick.crypto':'虛擬貨幣',
+  'api.title':'自訂 API','api.url':'介面位址','api.key':'API Key','api.save':'儲存',
+  'api.hint':'僅支援回傳 JSON 的匯率介面；Key 只存在本機，匯出時預設去識別化。',
+  'imp.title':'匯入預覽','imp.confirm':'確認匯入','imp.cancel':'取消',
+  'imp.invalid':'檔案格式不正確，需要 FlowFX 匯出的 JSON 或 CSV',
+  'imp.keys':'將還原 {n} 項設定、{m} 個收藏','imp.csvOnly':'僅匯入 {m} 個收藏（CSV）',
+  'diag.title':'診斷與日誌','diag.fiat':'法幣源','diag.crypto':'加密源','diag.cache':'快取',
+  'common.cancel':'取消','common.done':'完成','common.save':'儲存','common.delete':'刪除','common.copy':'複製',
+  'set.theme':'主題',
+  'toast.copied':'已複製','toast.favAdded':'已收藏','toast.favRemoved':'已取消收藏',
+  'toast.exported':'已匯出','toast.imported':'匯入完成','toast.saved':'已儲存',
+  'toast.updated':'匯率已更新','toast.failed':'更新失敗，繼續使用快取','toast.copiedResult':'結果已複製'
+};
+DICT['en'] = {
+  'nav.convert':'Convert','nav.markets':'Markets','nav.favs':'Saved','nav.settings':'Settings',
+  'home.title':'Currency Converter','home.sub':'Mid-market · Auto refresh',
+  'home.fav':'Popular pairs','home.manage':'Manage','home.trend':'Rate trend','home.favCur':'Save pair','time.updated':'updated',
+  'range.1d':'1D','range.1w':'1W','range.1m':'1M','range.3m':'3M','range.6m':'6M','range.1y':'1Y',
+  'stat.high':'High','stat.low':'Low','stat.avg':'Avg','stat.amp':'Range',
+  'nature.live':'Live','nature.daily':'Daily','nature.weekly':'Weekly','nature.demo':'Demo',
+  'meta.degraded':'Degraded','meta.viaUsdt':'via USDT','meta.estimate':'incl. {p}% markup',
+  'density.compact':'Compact','density.exact':'Exact','toast.densityCompact':'Compact mode on','toast.densityExact':'Exact mode on',
+  'set.display':'Number display','set.displayHint':'Compact rounds big values, keeps 2–4 decimals',
+  'mk.title':'Markets','mk.sub':'{n} fiat · {m} crypto','mk.fiat':'Fiat','mk.crypto':'Crypto',
+  'mk.allFiat':'All fiat','mk.allCrypto':'All crypto','mk.sort':'Sort',
+  'sort.code':'Code','sort.price':'Price','sort.chg':'Change',
+  'search.placeholder':'Search code or name','search.fiat':'Fiat','search.crypto':'Crypto','search.none':'No currency found',
+  'fav.title':'Saved pairs','fav.sub':'Drag to reorder · included in JSON export',
+  'fav.all':'All','fav.fiat':'Fiat','fav.crypto':'Crypto','fav.cross':'Cross',
+  'fav.empty':'Nothing saved yet','fav.emptyHint':'Tap the heart on Home, or star a row in Markets.',
+  'fav.done':'Done','fav.edit':'Edit','fav.pairs':'pairs',
+  'set.title':'Settings','set.sub':'Data, appearance and preferences',
+  'set.appearance':'Appearance','set.themeSystem':'System','set.light':'Light','set.dark':'Dark',
+  'set.themeHint':'Applies instantly and saves locally.',
+  'set.sources':'Sources','set.fiatSource':'Fiat source','set.cryptoSource':'Crypto source',
+  'set.customApi':'Custom API','set.notset':'Not set','set.builtin':'built-in',
+  'set.precision':'Precision','set.precisionAuto':'Auto','set.precisionValue':'Fiat {a} dp · Crypto {b} dp',
+  'set.trimOff':'Pad zeros','set.trimOn':'No zero padding (show source precision)',
+  'set.language':'Language','set.data':'Data',
+  'set.langSub':'Interface · date and number format','set.precisionManual':'Manual decimals',
+  'api.short':'Custom JSON rate endpoint','exp.masked':'API key redacted',
+  'src.official':'Official','src.free':'No key','src.needkey':'Key required','src.primary':'Primary','src.backup':'Backup','src.custom':'Custom',
+  'srcn.ecb':'ECB (European Central Bank)','srcd.ecb':'Official euro reference rates',
+  'srcn.frank':'Frankfurter (ECB data)','srcd.frank':'Open mirror of ECB rates, no key',
+  'srcn.fred':'FRED (US Federal Reserve)','srcd.fred':'St. Louis Fed economic database, key required',
+  'srcn.erapi':'ExchangeRate-API (central banks)','srcd.erapi':'Aggregated central-bank and market rates, no key',
+  'srcn.cdn':'CDN (daily snapshot)','srcd.cdn':'Community-maintained daily FX snapshot, free fallback',
+  'srcn.custom':'Custom API','srcd.custom':'Your own JSON rate endpoint',
+  'srcn.binance':'Binance','srcd.binance':'Spot 24h tickers from Binance',
+  'srcn.paprika':'CoinPaprika','srcd.paprika':'Aggregated prices and volumes',
+  'srcn.lore':'CoinLore','srcd.lore':'Free aggregator, top 100 coins',
+  'srcn.gecko':'CoinGecko','srcd.gecko':'CoinGecko Demo, key required, rate limited',
+  'srcn.snap':'Built-in snapshot','srcd.snap':'Demo data used when offline',
+  'set.import':'Import','set.exportJson':'Export','set.exportCsv':'Export CSV',
+  'set.diag':'Diagnostics','set.markup':'Manual card markup','set.markupSub':'+{p}% · shown on Home only',
+  'mk.estimate':'Markup estimate',
+  'demo.chart':'Trend is an illustrative curve, replaced once history is connected','demo.chg':'Change values are illustrative, for layout only',
+  'set.about':'About','set.version':'Version',
+  'pick.title':'Select currency','pick.close':'Close','pick.fiat':'Fiat','pick.crypto':'Crypto',
+  'api.title':'Custom API','api.url':'Endpoint','api.key':'API key','api.save':'Save',
+  'api.hint':'JSON rate endpoints only. The key stays on this device and is redacted on export.',
+  'imp.title':'Import preview','imp.confirm':'Import','imp.cancel':'Cancel',
+  'imp.invalid':'Invalid file, a FlowFX JSON or CSV export is required',
+  'imp.keys':'Restores {n} settings and {m} saved pairs','imp.csvOnly':'Import {m} saved pairs only (CSV)',
+  'diag.title':'Diagnostics','diag.fiat':'Fiat source','diag.crypto':'Crypto source','diag.cache':'Cache',
+  'common.cancel':'Cancel','common.done':'Done','common.save':'Save','common.delete':'Delete','common.copy':'Copy',
+  'set.theme':'Theme',
+  'toast.copied':'Copied','toast.favAdded':'Saved','toast.favRemoved':'Removed',
+  'toast.exported':'Exported','toast.imported':'Imported','toast.saved':'Saved',
+  'toast.updated':'Rates updated','toast.failed':'Update failed, using cache','toast.copiedResult':'Result copied'
+};
+DICT['ja'] = {
+  'nav.convert':'換算','nav.markets':'相場','nav.favs':'お気に入り','nav.settings':'設定',
+  'home.title':'為替換算','home.sub':'仲値 · 自動更新',
+  'home.fav':'よく使う通貨ペア','home.manage':'管理','home.trend':'為替チャート','home.favCur':'このペアを保存','time.updated':'更新',
+  'range.1d':'1日','range.1w':'1週','range.1m':'1か月','range.3m':'3か月','range.6m':'6か月','range.1y':'1年',
+  'stat.high':'高値','stat.low':'安値','stat.avg':'平均','stat.amp':'変動幅',
+  'nature.live':'リアルタイム','nature.daily':'日次','nature.weekly':'週次','nature.demo':'デモ',
+  'meta.degraded':'代替ソース','meta.viaUsdt':'USDT 経由','meta.estimate':'{p}% 上乗せを含む',
+  'density.compact':'簡易','density.exact':'正確','toast.densityCompact':'簡易表示に切り替え','toast.densityExact':'正確表示に切り替え',
+  'set.display':'数値表示','set.displayHint':'簡易：大きな値は整数、小さい値は 2〜4 桁',
+  'mk.title':'為替レート','mk.sub':'法定通貨 {n} · 暗号資産 {m}','mk.fiat':'法定通貨','mk.crypto':'暗号資産',
+  'mk.allFiat':'法定通貨すべて','mk.allCrypto':'暗号資産すべて','mk.sort':'並び替え',
+  'sort.code':'コード','sort.price':'価格','sort.chg':'変化率',
+  'search.placeholder':'コードか名前で検索','search.fiat':'法定通貨','search.crypto':'暗号資産','search.none':'該当なし',
+  'fav.title':'お気に入り','fav.sub':'ドラッグで並び替え · JSON に含まれます',
+  'fav.all':'すべて','fav.fiat':'法定通貨','fav.crypto':'暗号資産','fav.cross':'クロス',
+  'fav.empty':'まだありません','fav.emptyHint':'ホームのハート、または相場の星から追加できます。',
+  'fav.done':'完了','fav.edit':'編集','fav.pairs':'件',
+  'set.title':'設定','set.sub':'データ・外観・環境設定',
+  'set.appearance':'外観','set.themeSystem':'システム','set.light':'ライト','set.dark':'ダーク',
+  'set.themeHint':'変更は即時反映され端末に保存されます。',
+  'set.sources':'データソース','set.fiatSource':'法定通貨ソース','set.cryptoSource':'暗号資産ソース',
+  'set.customApi':'カスタム API','set.notset':'未設定','set.builtin':'内蔵',
+  'set.precision':'精度','set.precisionAuto':'自動','set.precisionValue':'法定 {a} 桁 · 暗号 {b} 桁',
+  'set.trimOff':'ゼロ埋めする','set.trimOn':'ゼロ埋めしない（取得桁のまま表示）',
+  'set.language':'言語','set.data':'データ',
+  'set.langSub':'表示言語・日付と数値の形式','set.precisionManual':'手動小数桁',
+  'api.short':'独自 JSON レート API','exp.masked':'API キーはマスク済み',
+  'src.official':'公式','src.free':'キー不要','src.needkey':'キー必須','src.primary':'メイン','src.backup':'予備','src.custom':'独自',
+  'srcn.ecb':'ECB（欧州中央銀行）','srcd.ecb':'欧州中央銀行の公式ユーロ参考レート',
+  'srcn.frank':'Frankfurter（ECB データ）','srcd.frank':'ECB レートのオープンミラー、キー不要',
+  'srcn.fred':'FRED（米連邦準備制度）','srcd.fred':'セントルイス連銀の経済データ、キー必須',
+  'srcn.erapi':'ExchangeRate-API（中銀集計）','srcd.erapi':'各国中銀と市場レートの集計、キー不要',
+  'srcn.cdn':'CDN（日次スナップショット）','srcd.cdn':'コミュニティ更新の日次レート、無料フォールバック',
+  'srcn.custom':'カスタム API','srcd.custom':'自前の JSON レート API',
+  'srcn.binance':'Binance（バイナンス）','srcd.binance':'Binance 現物 24 時間ティッカー',
+  'srcn.paprika':'CoinPaprika','srcd.paprika':'取引所価格と出来高の集計',
+  'srcn.lore':'CoinLore','srcd.lore':'無料の集計サイト、上位 100 銘柄',
+  'srcn.gecko':'CoinGecko','srcd.gecko':'CoinGecko Demo、キー必須・速度制限あり',
+  'srcn.snap':'内蔵スナップショット','srcd.snap':'オフライン時のデモデータ',
+  'set.import':'読み込み','set.exportJson':'書き出し','set.exportCsv':'CSV 書き出し',
+  'set.diag':'診断とログ','set.markup':'手数料上乗せ','set.markupSub':'+{p}% · 端末のみ表示',
+  'mk.estimate':'上乗せ換算',
+  'demo.chart':'チャートはイメージです（履歴接続後に自動更新）','demo.chg':'変化率はイメージ値です',
+  'set.about':'このアプリ','set.version':'バージョン',
+  'pick.title':'通貨を選択','pick.close':'閉じる','pick.fiat':'法定通貨','pick.crypto':'暗号資産',
+  'api.title':'カスタム API','api.url':'エンドポイント','api.key':'API キー','api.save':'保存',
+  'api.hint':'JSON を返すレート API のみ対応。キーは端末内のみ、書き出し時はマスクされます。',
+  'imp.title':'読み込みプレビュー','imp.confirm':'読み込む','imp.cancel':'キャンセル',
+  'imp.invalid':'ファイル形式が正しくありません（FlowFX の JSON / CSV が必要）',
+  'imp.keys':'設定 {n} 件・お気に入り {m} 件を復元します','imp.csvOnly':'お気に入り {m} 件のみ読み込み（CSV）',
+  'diag.title':'診断とログ','diag.fiat':'法定通貨ソース','diag.crypto':'暗号資産ソース','diag.cache':'キャッシュ',
+  'common.cancel':'キャンセル','common.done':'完了','common.save':'保存','common.delete':'削除','common.copy':'コピー',
+  'set.theme':'テーマ',
+  'toast.copied':'コピーしました','toast.favAdded':'追加しました','toast.favRemoved':'削除しました',
+  'toast.exported':'書き出しました','toast.imported':'読み込み完了','toast.saved':'保存しました',
+  'toast.updated':'レートを更新しました','toast.failed':'更新失敗、キャッシュを使用','toast.copiedResult':'結果をコピーしました'
+};
+/* ============================================================================
+   C. 图标 & 通用渲染
+   ============================================================================ */
+const ICON = {
+  convert:'<path d="M4 8.5h13.5M14.5 5l3.5 3.5-3.5 3.5M20 15.5H6.5M9.5 12L6 15.5 9.5 19"/>',
+  market:'<path d="M4 19V5M4 19h16M7.5 15l3.6-4.4 3 2.4 4.9-6"/>',
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+  gear:'<path fill="currentColor" stroke="none" d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/>',
+  swap:'<path d="M8 3v14M8 3L4.5 6.5M8 3l3.5 3.5M16 21V7M16 21l3.5-3.5M16 21l-3.5-3.5"/>',
+  chev:'<path d="M6 9l6 6 6-6"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  star:'<path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.9z"/>',
+  handle:'<path d="M8 7h8M8 12h8M8 17h8"/>',
+  check:'<path d="M4 12.5l5 5L20 6.5"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/>',
+  refresh:'<path d="M20 11a8 8 0 0 0-13.7-5.3L4 8M4 5v3h3M4 13a8 8 0 0 0 13.7 5.3L20 16M20 19v-3h-3"/>',
+  download:'<path d="M12 4v11M12 15l-4-4M12 15l4-4M5 19h14"/>',
+  upload:'<path d="M12 20V9M12 9L8 13M12 9l4 4M5 5h14"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/>'
+};
+function svg(name, cls){
+  return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICON[name] + '</svg>';
+}
+/* 法币用国旗、加密用币种图标：全部内联 SVG，任意尺寸都清晰 */
+const _STAR = 'M0 -1L0.2245 -0.309L0.951 -0.309L0.3633 0.118L0.588 0.809L0 0.382L-0.588 0.809L-0.3633 0.118L-0.951 -0.309L-0.2245 -0.309Z';
+function _star(x, y, r, fill, op){
+  return '<path d="' + _STAR + '" fill="' + (fill || '#fff') + '" opacity="' + (op == null ? 1 : op) +
+    '" transform="translate(' + x + ' ' + y + ') scale(' + r + ')"/>';
+}
+function _ring(n, cx, cy, rad, r, fill){
+  let s = '';
+  for(let i = 0; i < n; i++){
+    const a = -Math.PI / 2 + i * Math.PI * 2 / n;
+    s += _star(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad, r, fill);
+  }
+  return s;
+}
+const FLAG_ART = (function(){
+  let us = '';
+  for(let r = 0; r < 4; r++){
+    for(let c = 0; c < 4; c++){
+      us += '<circle cx="' + (2.1 + c * 3.3 + (r % 2 ? 1.65 : 0)) + '" cy="' + (2.6 + r * 3.4) +
+        '" r=".82" fill="#fff"/>';
+    }
+  }
+  let hk = '<circle cx="16" cy="16" r="1.9" fill="#fff"/>';
+  for(let i = 0; i < 5; i++){
+    hk += '<ellipse cx="16" cy="12" rx="1.95" ry="3" fill="#fff" transform="rotate(' + (-90 + i * 72) + ' 16 16)"/>';
+  }
+  return {
+    CNY: '<rect width="32" height="32" fill="#DE2910"/>' + _star(10.2, 10.4, 3.5, '#FFDE00') +
+         _star(16.6, 5.4, 1.3, '#FFDE00') + _star(18.6, 8.2, 1.3, '#FFDE00') +
+         _star(18.6, 12.2, 1.3, '#FFDE00') + _star(16.6, 15, 1.3, '#FFDE00'),
+    USD: '<rect width="32" height="32" fill="#fff"/>' +
+         '<g fill="#B22234"><rect width="32" height="3.1"/><rect y="6.2" width="32" height="3.1"/>' +
+         '<rect y="12.4" width="32" height="3.1"/><rect y="18.6" width="32" height="3.1"/>' +
+         '<rect y="24.8" width="32" height="3.1"/></g>' +
+         '<rect width="14.4" height="15.6" fill="#3C3B6E"/>' + us,
+    EUR: '<rect width="32" height="32" fill="#003399"/>' + _ring(12, 16, 16, 8.6, 1.3, '#FFCC00'),
+    JPY: '<rect width="32" height="32" fill="#fff"/><circle cx="16" cy="16" r="8.6" fill="#BC002D"/>',
+    GBP: '<rect width="32" height="32" fill="#012169"/>' +
+         '<path d="M0 0l32 32M32 0L0 32" stroke="#fff" stroke-width="6.6"/>' +
+         '<path d="M0 0l32 32M32 0L0 32" stroke="#C8102E" stroke-width="2.8"/>' +
+         '<path d="M16 0v32M0 16h32" stroke="#fff" stroke-width="10.5"/>' +
+         '<path d="M16 0v32M0 16h32" stroke="#C8102E" stroke-width="5.8"/>',
+    HKD: '<rect width="32" height="32" fill="#DE2910"/>' + hk,
+    AUD: '<rect width="32" height="32" fill="#00247D"/>' +
+         '<path d="M0 0l14 14M14 0L0 14" stroke="#fff" stroke-width="2.8"/>' +
+         '<path d="M7 0v14M0 7h14" stroke="#fff" stroke-width="4"/>' +
+         '<path d="M7 0v14M0 7h14" stroke="#C8102E" stroke-width="2.2"/>' +
+         _star(22, 6.4, 2.1, '#fff') + _star(26.6, 12.4, 1.3, '#fff') + _star(20.4, 15.2, 1.15, '#fff') +
+         _star(24.6, 21.2, 1.7, '#fff') + _star(27.4, 26, 1.05, '#fff'),
+    CAD: '<rect width="32" height="32" fill="#fff"/>' +
+         '<rect width="8" height="32" fill="#D52B1E"/><rect x="24" width="8" height="32" fill="#D52B1E"/>' +
+         '<path d="M16 5.8l1.7 3.6 3.1-1-1.1 3.4 3 .7-2.4 2.5 1.1 2.7-3.7-.4-1 3.9h-1.4l-1-3.9-3.7.4 1.1-2.7-2.4-2.5 3-.7-1.1-3.4 3.1 1z" fill="#D52B1E"/>',
+    CHF: '<rect width="32" height="32" fill="#D52B1E"/><path d="M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z" fill="#fff"/>',
+    SGD: '<rect width="32" height="32" fill="#fff"/><rect width="32" height="16" fill="#EF3340"/>' +
+         '<circle cx="12" cy="8.6" r="6" fill="#fff"/><circle cx="14.6" cy="7.6" r="5.2" fill="#EF3340"/>' +
+         _ring(5, 19.4, 8.4, 3.4, 1.05, '#fff')
+  };
+})();
+const COIN_ART = {
+  BTC: '<circle cx="16" cy="16" r="16" fill="#F7931A"/>' +
+       '<path d="M12.4 9.6h4.9c2.5 0 4.1 1.4 4.1 3.4 0 1.5-.8 2.6-2.1 3.1 1.8.4 2.9 1.7 2.9 3.5 0 2.4-1.8 4-4.7 4h-5.1z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/>' +
+       '<path d="M14.2 7.6v2.2M18.1 7.6v2.2M14.2 22.6v2.2M18.1 22.6v2.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  ETH: '<circle cx="16" cy="16" r="16" fill="#627EEA"/>' +
+       '<path d="M16 4.6l7.1 10.5-7.1 4.2-7.1-4.2z" fill="#fff" opacity=".95"/>' +
+       '<path d="M16 20.8l7.1-4.2L16 27.4 8.9 16.6z" fill="#fff" opacity=".7"/>',
+  USDT: '<circle cx="16" cy="16" r="16" fill="#26A17B"/>' +
+        '<path d="M9.6 10.8h12.8M16 10.8v12.4M11.6 15.4h8.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  BNB: '<circle cx="16" cy="16" r="16" fill="#F3BA2F"/>' +
+       '<g fill="#fff"><path d="M16 6.8l2.5 2.5L16 11.8l-2.5-2.5z"/><path d="M8.3 14.5l2.5 2.5-2.5 2.5-2.5-2.5z"/>' +
+       '<path d="M23.7 14.5l2.5 2.5-2.5 2.5-2.5-2.5z"/><path d="M16 19.4l2.5 2.5-2.5 2.5-2.5-2.5z"/>' +
+       '<path d="M16 12.7l3.3 3.3-3.3 3.3-3.3-3.3z"/></g>',
+  SOL: '<circle cx="16" cy="16" r="16" fill="#14141F"/>' +
+       '<g fill="#fff"><path d="M10.6 10.2h12.4l-2.6 2.2H8z"/><path d="M7.8 14.9h12.4l2.6 2.2H10.4z"/>' +
+       '<path d="M10.6 19.6h12.4l-2.6 2.2H8z"/></g>',
+  XRP: '<circle cx="16" cy="16" r="16" fill="#23292F"/>' +
+       '<path d="M9.8 9.8l12.4 12.4M22.2 9.8L9.8 22.2" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>',
+  DOGE: '<circle cx="16" cy="16" r="16" fill="#C2A633"/>' +
+        '<path d="M11.6 9.2h4.6c3.4 0 5.6 2.7 5.6 6.8s-2.2 6.8-5.6 6.8h-4.6z" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/>' +
+        '<path d="M8.8 16h11.4" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>',
+  ADA: '<circle cx="16" cy="16" r="16" fill="#0033AD"/>' +
+       '<circle cx="16" cy="16" r="2.1" fill="#fff"/>' +
+       [0,1,2,3,4,5].map(i => { const a = -Math.PI / 2 + i * Math.PI / 3;
+         return '<circle cx="' + (16 + Math.cos(a) * 5.8) + '" cy="' + (16 + Math.sin(a) * 5.8) + '" r="1.5" fill="#fff"/>'; }).join('')
+};
+function avatar(code){
+  const c = ALL[code] || {};
+  let art = (c.kind === 'fiat' ? FLAG_ART[code] : COIN_ART[code]) || '';
+  if(!art){
+    art = '<rect width="32" height="32" fill="' + (c.color || '#5C5CFF') + '"/>' +
+      '<text x="16" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">' +
+      esc(String(c.sym || code).slice(0, 3)) + '</text>';
+  }
+  return '<span class="av"><svg viewBox="0 0 32 32" aria-hidden="true">' + art + '</svg></span>';
+}
+
+/* ============================================================================
+   D. 汇率走势图
+   ============================================================================ */
+const RANGES = {
+  '1D':{n:24, vol:.0022, labelN:6, fmt:'hm'},
+  '1W':{n:28, vol:.0045, labelN:6, fmt:'md'},
+  '1M':{n:30, vol:.0080, labelN:6, fmt:'md'},
+  '3M':{n:48, vol:.0135, labelN:6, fmt:'md'},
+  '6M':{n:60, vol:.0180, labelN:6, fmt:'md'},
+  '1Y':{n:72, vol:.0230, labelN:6, fmt:'ym'}
+};
+function hash(str){
+  let h = 2166136261;
+  for(let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const _seriesCache = {};
+function getSeries(from, to, range){
+  const key = from + '/' + to + '|' + range;
+  if(_seriesCache[key]) return _seriesCache[key];
+  const def = RANGES[range] || RANGES['1M'];
+  const rnd = mulberry32(hash(key));
+  const n = def.n;
+  const raw = []; let w = 0; raw.push(0);
+  for(let i = 1; i < n; i++){ w += (rnd() - 0.5) * 2; raw.push(w); }
+  const last = raw[n - 1];
+  const cur = Number(dstr(pairRate(from, to, RATES), 10, false));
+  const pts = [];
+  const now = Date.now();
+  const step = range === '1D' ? 36e5 : range === '1W' ? 6 * 36e5 : range === '1M' ? 24 * 36e5
+            : range === '3M' ? 48 * 36e5 : range === '6M' ? 72 * 36e5 : 120 * 36e5;
+  for(let i = 0; i < n; i++){
+    const dev = (raw[i] - last) * def.vol;
+    pts.push({ t: now - (n - 1 - i) * step, v: cur * (1 + dev) });
+  }
+  pts[n - 1].v = cur;
+  const res = { pts, cur, def, range };
+  _seriesCache[key] = res;
+  return res;
+}
+function fmtTick(ts, mode, lang){
+  const d = new Date(ts), p = n => String(n).padStart(2, '0');
+  if(mode === 'hm') return p(d.getHours()) + ':' + p(d.getMinutes());
+  if(mode === 'ym') return (lang === 'en' ? d.getFullYear() + '-' : (d.getMonth() + 1) + '月');
+  return (d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function fmtFull(ts, range, lang){
+  const d = new Date(ts), p = n => String(n).padStart(2, '0');
+  if(range === '1D') return (d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function smoothPath(pts, w, h, min, max){
+  const span = (max - min) || 1;
+  const X = i => (i / (pts.length - 1)) * w;
+  const Y = v => h - ((v - min) / span) * (h - 10) - 5;
+  const P = pts.map((p, i) => [X(i), Y(p.v)]);
+  let d = 'M' + P[0][0].toFixed(2) + ',' + P[0][1].toFixed(2);
+  for(let i = 0; i < P.length - 1; i++){
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += 'C' + c1x.toFixed(2) + ',' + c1y.toFixed(2) + ' ' + c2x.toFixed(2) + ',' + c2y.toFixed(2) + ' ' + p2[0].toFixed(2) + ',' + p2[1].toFixed(2);
+  }
+  return { d, X, Y };
+}
+let chartState = null;
+function drawChart(){
+  const wrap = $('#chartWrap');
+  if(!wrap) return;
+  const { pts, cur, def, range } = getSeries(UI.from, UI.to, UI.range);
+  const W = 320, H = 132;
+  const vals = pts.map(p => p.v);
+  let min = Math.min(...vals), max = Math.max(...vals);
+  const pad = (max - min) * .18 || cur * .004;
+  min -= pad; max += pad;
+  const { d, X, Y } = smoothPath(pts, W, H, min, max);
+  const line = 'M' + X(pts.length - 1).toFixed(2) + ',' + Y(cur).toFixed(2);
+  const area = d + 'L' + W + ',' + H + 'L0,' + H + 'Z';
+  const gid = 'g' + Math.random().toString(36).slice(2, 7);
+  const dp = Math.min(pairDp(UI.from, UI.to), 10);
+  wrap.innerHTML =
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="var(--brand)" stop-opacity=".40"/>' +
+        '<stop offset="62%" stop-color="var(--brand)" stop-opacity=".10"/>' +
+        '<stop offset="100%" stop-color="var(--brand)" stop-opacity="0"/>' +
+      '</linearGradient></defs>' +
+      '<path d="' + area + '" fill="url(#' + gid + ')"/>' +
+      '<path d="' + d + '" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>' +
+      '<line class="cx" x1="0" y1="0" x2="0" y2="' + H + '" stroke="var(--ink-3)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>' +
+      '<circle class="cd" r="4" fill="var(--brand)" stroke="var(--card)" stroke-width="2" opacity="0"/>' +
+    '</svg>' +
+    '<div class="tip" id="chartTip"></div>';
+  const svgEl = wrap.querySelector('svg');
+  const cx = wrap.querySelector('.cx'), cd = wrap.querySelector('.cd'), tip = wrap.querySelector('.tip');
+  const statMin = Math.min(...vals), statMax = Math.max(...vals);
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const amp = (statMax - statMin) / statMin * 100;
+  const statEl = $('#chartStat');
+  if(statEl) statEl.innerHTML =
+    '<span>' + t('stat.high') + ' <b>' + fmtRateNum(statMax, dp) + '</b></span>' +
+    '<span>' + t('stat.low') + ' <b>' + fmtRateNum(statMin, dp) + '</b></span>' +
+    '<span>' + t('stat.avg') + ' <b>' + fmtRateNum(avg, dp) + '</b></span>' +
+    '<span>' + t('stat.amp') + ' <b>' + amp.toFixed(2) + '%</b></span>';
+
+  let active = -1;
+  function move(e){
+    const r = svgEl.getBoundingClientRect();
+    const px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const ratio = Math.max(0, Math.min(1, px / r.width));
+    const idx = Math.round(ratio * (pts.length - 1));
+    if(idx === active) return;
+    active = idx;
+    const p = pts[idx], x = (idx / (pts.length - 1)) * W, y = Y(p.v);
+    cx.setAttribute('x1', x); cx.setAttribute('x2', x); cx.setAttribute('opacity', '.5');
+    cd.setAttribute('cx', x); cd.setAttribute('cy', y); cd.setAttribute('opacity', '1');
+    const prev = pts[0].v;
+    const pct = ((p.v - prev) / prev * 100);
+    tip.innerHTML = '<b>' + fmtRateNum(p.v, dp) + '</b>' + fmtFull(p.t, range, S.lang) +
+      ' · <span style="color:' + (pct >= 0 ? 'var(--up)' : 'var(--down)') + '">' + (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%</span>';
+    tip.style.opacity = '1';
+    tip.style.left = (x / W * 100) + '%';
+    tip.style.top = (y / H * 100) + '%';
+  }
+  function leave(){
+    active = -1;
+    cx.setAttribute('opacity', '0'); cd.setAttribute('opacity', '0'); tip.style.opacity = '0';
+  }
+  wrap.addEventListener('pointermove', move);
+  wrap.addEventListener('pointerdown', move);
+  wrap.addEventListener('pointerleave', leave);
+  wrap.addEventListener('pointerup', e => { if(e.pointerType !== 'mouse') setTimeout(leave, 1400); });
+  chartState = { min, max, W, H, Y, pts };
+}
+
+/* ============================================================================
+   E. 首页
+   ============================================================================ */
+function pairFaved(a, b){ return FAVS.some(f => f.base === a && f.quote === b); }
+/* 卡片里的大数字：整数位超过 4 位就只留 2 位小数，避免撑破卡片 */
+function compactNum(decObj, dp){
+  let s = dstr(decObj, dp, true);
+  const ip = s.split('.')[0].replace('-', '');
+  if(ip.length > 4) s = dstr(decObj, 2, true);
+  return s;
+}
+function compactRate(from, to){
+  return displayAmount(dstr(pairRate(from, to, RATES), pairDp(from, to), true));
+}
+/* 卡片里的「1 X = ? Y」：简洁模式 4 位小数（大数取整），精确模式给全精度 */
+function rateLineStr(from, to){
+  const dec = pairRate(from, to, RATES);
+  const dp = pairDp(from, to);
+  if(!UI.compact) return dstr(dec, dp, S.precision.trim);
+  const s4 = dstr(dec, 4, true);
+  return Math.abs(Number(s4)) >= 100 ? compactAmount(dstr(dec, dp, true)) : s4;
+}
+function rateChange(from, to){
+  if(from === to) return 0;
+  const pts = getSeries(from, to, UI.range).pts;
+  const first = pts[0].v, last = pts[pts.length - 1].v;
+  return (last - first) / first * 100;
+}
+function metaLine(meta, nature){
+  const prov = provLabel(meta.provider);
+  return '<span>' + esc(prov) + '</span><i class="dotsep"></i>' +
+         '<span>' + (meta.at ? nowLabel(new Date(meta.at)) : '—') + '</span><i class="dotsep"></i>' +
+         '<span>' + natureLabel(meta.nature) + '</span>' +
+         (meta.degraded ? '<i class="tag warn">' + t('meta.degraded') + '</i>' : '');
+}
+/* 换算卡底部：只留更新时间，不暴露数据源 */
+function cardMeta(meta){
+  return '<span>' + (meta.at ? nowLabel(new Date(meta.at)) : '—') + ' ' + t('time.updated') + '</span>';
+}
+function renderConvert(){
+  UI.amount = normAmount(UI.amount);
+  const from = ALL[UI.from], to = ALL[UI.to];
+  const dp = pairDp(UI.from, UI.to);
+  const trim = !!S.precision.trim;
+  const rateStr = rateLineStr(UI.from, UI.to);
+  const outStr = convertAmount(UI.amount, UI.from, UI.to, RATES, dp, trim);
+  const cross = from.kind !== to.kind;
+  const meta = cross ? (from.kind === 'crypto' ? RATES.meta.crypto : RATES.meta.fiat)
+                     : (from.kind === 'fiat' && to.kind === 'fiat' ? RATES.meta.fiat : RATES.meta.crypto);
+  const dec = rateChange(UI.from, UI.to);
+  const up = dec >= 0;
+  const shown = displayAmount(outStr);
+  const amtOut = group(shown);
+
+  const favCards = FAVS.slice().sort((a, b) => a.order - b.order).slice(0, 8).map(f => {
+    const r = compactRate(f.base, f.quote);
+    const ch = rateChange(f.base, f.quote);
+    return '<div class="fav-card" data-fav-load="' + f.base + '|' + f.quote + '">' +
+      '<button class="heart on" data-fav-toggle="' + f.base + '|' + f.quote + '" aria-label="fav">' + svg('heart') + '</button>' +
+      '<span class="pair"><span class="pf">' + avatar(f.base) + avatar(f.quote) + '</span>' + f.base + '/' + f.quote + '</span>' +
+      '<b class="rate">' + group(r) + '</b>' +
+      '<i class="chg ' + (ch >= 0 ? 'up' : 'down') + '">' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</i>' +
+    '</div>';
+  }).join('');
+
+  const ranges = ['1D','1W','1M','3M','6M','1Y'];
+  const segHtml = ranges.map(r => '<span data-range="' + r + '" class="' + (UI.range === r ? 'on' : '') + '">' + t('range.' + r.toLowerCase()) + '</span>').join('');
+  const labels = ['1D','1W','1M','3M','6M','1Y'].includes(UI.range) ? 4 : 4;
+  const pts = getSeries(UI.from, UI.to, UI.range).pts;
+  const axisHtml = [0, 1, 2, 3].map(i => '<span>' + fmtTick(pts[Math.round(i * (pts.length - 1) / 3)].t, RANGES[UI.range].fmt, S.lang) + '</span>').join('');
+
+  const markupOn = S.markup.on && from.kind === 'fiat' && to.kind === 'fiat' && Number(S.markup.pct) > 0;
+  let estLine = '';
+  if(markupOn){
+    const pctD = D(S.markup.pct);
+    const factor = ddiv({v: pctD.v + 100n * dpow(pctD.s), s: pctD.s}, D('100'), 20);
+    const estRate = dmul(pairRate(UI.from, UI.to, RATES), factor);
+    estLine = '<div class="eq est">≈ ' + t('mk.estimate') + ' ' + group(dstr(estRate, dp, trim)) + ' ' + UI.to +
+      ' <span class="pct">+' + S.markup.pct + '%</span></div>';
+  }
+
+  $('#view-convert').innerHTML =
+    '<div class="hd"><div><h1>' + t('home.title') + '</h1><p>' + t('home.sub') + '</p></div></div>' +
+
+    '<div class="convert">' +
+      '<div class="cur-row">' +
+        '<button class="cur-chip" data-pick="from">' + avatar(UI.from) +
+          '<span class="cur-txt"><b>' + UI.from + '</b></span>' +
+          svg('chev', 'chev') +
+        '</button>' +
+        '<input class="amount" id="amtFrom" inputmode="decimal" autocomplete="off" value="' + esc(UI.amount) + '" placeholder="0">' +
+      '</div>' +
+      '<div class="conv-split">' +
+        '<i class="sline"></i>' +
+        '<button class="swap" id="swapBtn" aria-label="swap">' + svg('swap') + '</button>' +
+      '</div>' +
+      '<div class="cur-row">' +
+        '<button class="cur-chip" data-pick="to">' + avatar(UI.to) +
+          '<span class="cur-txt"><b>' + UI.to + '</b></span>' +
+          svg('chev', 'chev') +
+        '</button>' +
+        '<button class="amount out" id="amtTo" data-copy="' + shown + '">' + amtOut + '</button>' +
+      '</div>' +
+      '<div class="conv-rate">' +
+        '<div class="eq2" id="eqLine">1 ' + UI.from + ' = ' + group(rateStr) + ' ' + UI.to + '</div>' +
+        '<div class="meta">' + cardMeta(meta) +
+          (cross ? '<i class="tag est">' + t('meta.viaUsdt') + '</i>' : '') +
+        '</div>' + estLine +
+      '</div>' +
+    '</div>' +
+
+    '<div class="blk"><span class="f">' + t('home.fav') + '</span>' +
+      '<button class="favcur ' + (pairFaved(UI.from, UI.to) ? 'on' : '') + '" data-pairfav="1" aria-label="' + t('home.favCur') + '">' +
+        svg('heart') + '<span>' + t('home.favCur') + '</span></button></div>' +
+    '<div class="fav-scroll' + (favCards ? '' : ' single') + '">' + (favCards || '<div class="fav-card"><span class="pair">—</span><b class="rate">—</b></div>') + '</div>' +
+
+    '<div class="chart-card">' +
+      '<div class="cc-head">' +
+        '<div><span class="cc-title">' + t('home.trend') + '</span><span class="cc-pair">' + UI.from + ' / ' + UI.to + '</span></div>' +
+        '<div class="pr"><b>' + group(displayAmount(dstr(pairRate(UI.from, UI.to, RATES), dp, true))) + '</b>' +
+          '<i class="' + (up ? 'up' : 'down') + '" style="color:var(--' + (up ? 'up' : 'down') + ')">' + (up ? '▲ ' : '▼ ') + Math.abs(dec).toFixed(2) + '%</i></div>' +
+      '</div>' +
+      '<div class="seg" id="rangeSeg">' + segHtml + '</div>' +
+      '<div class="chart-wrap" id="chartWrap"></div>' +
+      '<div class="axis">' + axisHtml + '</div>' +
+      '<div class="stat" id="chartStat"></div>' +
+      '<div class="note">' + t('demo.chart') + '</div>' +
+    '</div>' +
+    '<div style="height:18px"></div>';
+
+  drawChart();
+  fitAmount($('#amtFrom'));
+  fitAmount($('#amtTo'));
+}
+
+function updateResult(){
+  const dp = pairDp(UI.from, UI.to);
+  const raw = convertAmount(UI.amount, UI.from, UI.to, RATES, dp, S.precision.trim);
+  const shown = displayAmount(raw);
+  const el = $('#amtTo');
+  if(el){
+    const s = group(shown);
+    el.textContent = s;
+    el.dataset.copy = shown;
+    el.className = 'amount out';
+    fitAmount(el);
+  }
+  const inp = $('#amtFrom');
+  if(inp) fitAmount(inp);
+  const eq = $('#eqLine');
+  if(eq) eq.textContent = '1 ' + UI.from + ' = ' + group(rateLineStr(UI.from, UI.to)) + ' ' + UI.to;
+}
+/* 简洁 / 精确 模式切换 */
+function toggleDensity(){
+  UI.compact = !UI.compact;
+  saveUi();
+  updateResult();
+  const chip = $('#densityBtn');
+  if(chip){
+    chip.textContent = UI.compact ? t('density.compact') : t('density.exact');
+    chip.classList.toggle('on', !UI.compact);
+  }
+  vibrate(10);
+  toast(UI.compact ? t('toast.densityCompact') : t('toast.densityExact'));
+}
+/* ============================================================================
+   F. 行情 / 收藏 / 设置
+   ============================================================================ */
+function priceOf(code){
+  if(ALL[code].kind === 'crypto'){
+    return { v: RATES.crypto[code] || ALL[code].usdt, unit:'USDT', dp: dpOf(code) };
+  }
+  return { v: RATES.fiat[code] || ALL[code].cny, unit:'CNY', dp: dpOf(code) };
+}
+function chgOf(code){
+  if(ALL[code].kind === 'crypto' && RATES.cryptoChg && RATES.cryptoChg[code] != null) return +RATES.cryptoChg[code];
+  return rateChange('CNY', code) * -1;
+}
+function renderMarkets(){
+  const isFiat = UI.marketTab === 'fiat';
+  const meta = isFiat ? RATES.meta.fiat : RATES.meta.crypto;
+  let arr = (isFiat ? FIAT : CRYPTO).slice();
+  arr.sort((a, b) => {
+    if(UI.sort === 'code') return UI.sortDir * a.code.localeCompare(b.code);
+    if(UI.sort === 'price') return UI.sortDir * (Number(priceOf(a.code).v) - Number(priceOf(b.code).v));
+    return UI.sortDir * (chgOf(a.code) - chgOf(b.code));
+  });
+  const rows = arr.map(c => {
+    const p = priceOf(c.code), ch = chgOf(c.code);
+    const fav = FAVS.some(f => f.base === c.code);
+    return '<div class="row" data-row="' + c.code + '">' +
+      avatar(c.code) +
+      '<div class="mid"><b>' + c.code + ' <i>' + esc(nameOf(c.code)) + '</i></b>' +
+        '<div class="sub"><span>' + natureLabel(meta.nature) + '</span>' +
+        '<i class="dotsep"></i><span>' + (meta.at ? nowLabel(new Date(meta.at)) : '—') + '</span></div></div>' +
+      '<div class="val"><b>' + group(displayAmount(dstr(D(p.v), p.dp, true))) + '</b>' +
+        '<i class="' + (ch >= 0 ? 'up' : 'down') + '" style="color:var(--' + (ch >= 0 ? 'up' : 'down') + ')">' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</i></div>' +
+      '<button class="star ' + (fav ? 'on' : '') + '" data-star="' + c.code + '">' + svg('star') + '</button>' +
+    '</div>';
+  }).join('');
+  const sortBtn = (k, label) => '<b data-sort="' + k + '" class="' + (UI.sort === k ? 'on' : '') + '">' + label +
+    (UI.sort === k ? (UI.sortDir > 0 ? ' ↑' : ' ↓') : '') + '</b>';
+
+  $('#view-markets').innerHTML =
+    '<div class="mk-head"><h1>' + t('mk.title') + '</h1><p>' + t('mk.sub', {n: FIAT.length, m: CRYPTO.length}) + '</p></div>' +
+    '<div class="seg big" id="marketSeg">' +
+      '<span data-mtab="fiat" class="' + (isFiat ? 'on' : '') + '">' + t('mk.fiat') + '</span>' +
+      '<span data-mtab="crypto" class="' + (!isFiat ? 'on' : '') + '">' + t('mk.crypto') + '</span>' +
+    '</div>' +
+    '<div class="sortrow"><span class="lb">' + (isFiat ? t('mk.allFiat') : t('mk.allCrypto')) + ' · ' + arr.length + '</span>' +
+      '<span class="sorts">' + sortBtn('code', t('sort.code')) + sortBtn('price', t('sort.price')) + sortBtn('chg', t('sort.chg')) + '</span></div>' +
+    '<div class="list">' + rows + '</div>' +
+    '<div class="note" style="padding:8px 26px 0">' + t('demo.chg') + '</div>' +
+    '<div style="height:20px"></div>';
+}
+
+function favKind(f){
+  const a = ALL[f.base], b = ALL[f.quote];
+  if(!a || !b) return 'fiat';
+  if(a.kind !== b.kind) return 'cross';
+  return a.kind;
+}
+function renderFavs(){
+  const list = FAVS.slice().sort((a, b) => a.order - b.order)
+    .filter(f => UI.favFilter === 'all' || favKind(f) === UI.favFilter);
+  const filters = [['all', t('fav.all')], ['fiat', t('fav.fiat')], ['crypto', t('fav.crypto')], ['cross', t('fav.cross')]];
+  const rows = list.map(f => {
+    const k = favKind(f);
+    const rate = compactRate(f.base, f.quote);
+    const ch = rateChange(f.base, f.quote);
+    return '<div class="fav-item" data-id="' + f.id + '">' +
+      '<span class="handle">' + svg('handle') + '</span>' +
+      '<div class="mid"><b><span class="pf">' + avatar(f.base) + avatar(f.quote) + '</span>' + f.base + ' / ' + f.quote +
+        '<i class="kind ' + (k === 'cross' ? 'cross' : '') + '">' + (k === 'cross' ? t('fav.cross') : k === 'crypto' ? t('fav.crypto') : t('fav.fiat')) + '</i></b>' +
+        '<div class="sub"><span>' + esc(nameOf(f.base)) + ' → ' + esc(nameOf(f.quote)) + '</span></div></div>' +
+      '<div class="val">' + group(rate) + '<i class="' + (ch >= 0 ? 'up' : 'down') + '" style="color:var(--' + (ch >= 0 ? 'up' : 'down') + ')">' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</i></div>' +
+      '<button class="star on" data-unfav="' + f.id + '">' + svg('star') + '</button>' +
+    '</div>';
+  }).join('');
+
+  $('#view-favs').innerHTML =
+    '<div class="hd"><div><h1>' + t('fav.title') + '</h1><p>' + t('fav.sub') + '</p></div>' +
+      '<span class="rv" style="font-size:10px;font-weight:800;color:var(--brand);padding-top:6px">' + FAVS.length + ' ' + t('fav.pairs') + '</span></div>' +
+    '<div class="chips-row">' + filters.map(([k, lb]) =>
+      '<button class="pill ' + (UI.favFilter === k ? 'on' : '') + '" data-ffilter="' + k + '">' + lb + '</button>').join('') + '</div>' +
+    (list.length
+      ? '<div class="list" id="favList">' + rows + '</div>'
+      : '<div class="list"><div class="empty"><b>' + t('fav.empty') + '</b>' + t('fav.emptyHint') + '</div></div>') +
+    '<div style="height:20px"></div>';
+  if(list.length) bindFavDrag();
+}
+function commitFavOrder(){
+  const ids = [...document.querySelectorAll('#favList .fav-item')].map(el => el.dataset.id);
+  ids.forEach((id, i) => { const f = FAVS.find(x => x.id === id); if(f) f.order = i; });
+  saveFavs();
+}
+function bindFavDrag(){
+  const list = $('#favList');
+  if(!list) return;
+  list.addEventListener('pointerdown', e => {
+    const h = e.target.closest('.handle');
+    if(!h) return;
+    e.preventDefault();
+    const el = h.closest('.fav-item');
+    el.classList.add('drag');
+    const move = ev => {
+      const items = [...list.querySelectorAll('.fav-item')].filter(x => x !== el);
+      let after = null;
+      items.forEach(it => { const r = it.getBoundingClientRect(); if(ev.clientY > r.top + r.height / 2) after = it; });
+      if(after) list.insertBefore(el, after.nextSibling);
+      else if(items[0]) list.insertBefore(el, items[0]);
+    };
+    const up = () => {
+      el.classList.remove('drag');
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerup', up);
+      commitFavOrder();
+    };
+    document.addEventListener('pointermove', move);
+    document.addEventListener('pointerup', up);
+  });
+}
+
+function themeName(){
+  return {system:t('set.themeSystem'), light:t('set.light'), dark:t('set.dark')}[S.theme];
+}
+function langName(){
+  return {'zh-Hans':'简体中文','zh-Hant':'繁體中文','en':'English','ja':'日本語'}[S.lang];
+}
+/* 数据源 → 机构全称（ECB 是欧洲央行、Frankfurter 走的是欧洲央行数据…） */
+const SRC_KEY = {
+  ecb:'ecb', frankfurter:'frank', fred:'fred', custom:'custom', cdn:'cdn',
+  binance:'binance', coinpaprika:'paprika', coinlore:'lore', coingecko:'gecko',
+  'ECB':'ecb', 'Frankfurter':'frank', 'FRED':'fred', 'ExchangeRate-API':'erapi',
+  'CDN':'cdn', 'Custom':'custom', 'Snapshot':'snap',
+  'Binance':'binance', 'CoinPaprika':'paprika', 'CoinLore':'lore', 'CoinGecko':'gecko'
+};
+function srcKey(id){ return SRC_KEY[id] || ''; }
+function provLabel(id){
+  const k = srcKey(id);
+  return k ? t('srcn.' + k) : (id || '—');
+}
+function provDesc(id){
+  const k = srcKey(id);
+  return k ? t('srcd.' + k) : '';
+}
+function provShort(id){
+  const full = provLabel(id);
+  return String(full).replace(/（[^）]*）/g, '').replace(/\s*\([^)]*\)/g, '').trim();
+}
+function sourceName(kind, id){
+  const k = srcKey(id);
+  if(k) return t('srcn.' + k);
+  if(id === 'Snapshot') return t('srcn.snap');
+  if(id === 'Custom') return t('srcn.custom');
+  return id;
+}
+function renderSettings(){
+  const meta = RATES.meta;
+  const fiatDeg = meta.fiat.degraded, cryptoDeg = meta.crypto.degraded;
+  $('#view-settings').innerHTML =
+    '<div class="hd"><div><h1>' + t('set.title') + '</h1><p>' + t('set.sub') + '</p></div></div>' +
+
+    '<div class="grp"><div class="t">' + t('set.appearance').toUpperCase() + '</div><div class="card" style="padding:4px 15px 10px">' +
+      '<div class="srow" style="border-top:0"><span class="ico">◐</span><div class="mid"><b>' + t('set.theme') + '</b>' +
+        '<span>' + t('set.themeHint') + '</span></div><span class="rv">' + themeName() + '</span></div>' +
+      '<div class="seg theme" id="themeSeg">' +
+        [['system', t('set.themeSystem')], ['light', t('set.light')], ['dark', t('set.dark')]].map(([k, lb]) =>
+          '<span data-theme-set="' + k + '" class="' + (S.theme === k ? 'on' : '') + '">' + lb + '</span>').join('') +
+      '</div>' +
+    '</div></div>' +
+
+    '<div class="grp"><div class="t">' + t('set.language').toUpperCase() + '</div><div class="card">' +
+      '<div class="srow link" data-act="lang"><span class="ico">文</span><div class="mid"><b>' + t('set.language') + '</b>' +
+        '<span>' + t('set.langSub') + '</span></div><span class="rv">' + langName() + ' ›</span></div>' +
+    '</div></div>' +
+
+    '<div class="grp"><div class="t">' + t('set.display').toUpperCase() + '</div><div class="card" style="padding:2px 15px 12px">' +
+      '<div class="srow" style="border-top:0"><span class="ico">≈</span><div class="mid"><b>' + t('set.display') + '</b>' +
+        '<span>' + t('set.displayHint') + '</span></div></div>' +
+      '<div class="seg" style="margin:2px 0 0">' +
+        '<span data-density-set="compact" class="' + (UI.compact ? 'on' : '') + '">' + t('density.compact') + '</span>' +
+        '<span data-density-set="exact" class="' + (!UI.compact ? 'on' : '') + '">' + t('density.exact') + '</span>' +
+      '</div>' +
+    '</div></div>' +
+
+    '<div class="grp"><div class="t">' + t('set.sources').toUpperCase() + '</div><div class="card">' +
+      '<div class="srow link" data-act="fiatSource"><span class="ico">€</span><div class="mid"><b>' + t('set.fiatSource') + '</b>' +
+        '<span>' + sourceName('fiat', S.fiatSource) + ' · ' + natureLabel(meta.fiat.nature) + '</span></div>' +
+        '<span class="rv" style="' + (fiatDeg ? 'color:var(--warn);font-weight:800' : '') + '">' +
+        (fiatDeg ? t('meta.degraded') + ' · ' : '') + provShort(meta.fiat.provider) + ' ›</span></div>' +
+      '<div class="srow link" data-act="cryptoSource"><span class="ico">₿</span><div class="mid"><b>' + t('set.cryptoSource') + '</b>' +
+        '<span>' + sourceName('crypto', S.cryptoSource) + ' · ' + natureLabel(meta.crypto.nature) + '</span></div>' +
+        '<span class="rv" style="' + (cryptoDeg ? 'color:var(--warn);font-weight:800' : '') + '">' +
+        (cryptoDeg ? t('meta.degraded') + ' · ' : '') + provShort(meta.crypto.provider) + ' ›</span></div>' +
+      '<div class="srow link" data-act="api"><span class="ico">⌁</span><div class="mid"><b>' + t('set.customApi') + '</b>' +
+        '<span>' + (S.customApi.url ? esc(S.customApi.url) : t('api.short')) + '</span></div>' +
+        '<span class="rv ' + (S.customApi.url ? 'brand' : '') + '">' + (S.customApi.url ? '✓' : t('set.notset')) + ' ›</span></div>' +
+    '</div></div>' +
+
+    '<div class="grp"><div class="t">' + t('set.precision').toUpperCase() + '</div><div class="card">' +
+      '<div class="srow"><span class="ico">.0</span><div class="mid"><b>' + t('set.precision') + '</b>' +
+        '<span>' + (S.precision.mode === 'auto'
+          ? t('set.precisionAuto') + ' · ' + t('set.precisionValue', {a: S.precision.fiat, b: S.precision.crypto})
+          : t('set.precisionManual') + ' · ' + S.precision.fiat + '/' + S.precision.crypto) + '</span></div>' +
+        '<button class="switch ' + (S.precision.mode === 'auto' ? 'on' : '') + '" data-act="precisionMode"></button></div>' +
+      (S.precision.mode === 'custom'
+        ? '<div class="srow"><span class="ico">ƒ</span><div class="mid"><b>' + t('mk.fiat') + '</b><span>' + S.precision.fiat + ' dp</span></div>' +
+            '<span class="rv"><button data-digit="fiat:-1" style="padding:0 6px">−</button>' + S.precision.fiat + '<button data-digit="fiat:1" style="padding:0 6px">+</button></span></div>' +
+          '<div class="srow"><span class="ico">₿</span><div class="mid"><b>' + t('mk.crypto') + '</b><span>' + S.precision.crypto + ' dp</span></div>' +
+            '<span class="rv"><button data-digit="crypto:-1" style="padding:0 6px">−</button>' + S.precision.crypto + '<button data-digit="crypto:1" style="padding:0 6px">+</button></span></div>'
+        : '') +
+      '<div class="srow"><span class="ico">#</span><div class="mid"><b>' + t('set.trimOn') + '</b>' +
+        '<span>' + t('set.precisionValue', {a: S.precision.fiat, b: S.precision.crypto}) + '</span></div>' +
+        '<button class="switch ' + (S.precision.trim ? 'on' : '') + '" data-act="trim"></button></div>' +
+    '</div></div>' +
+
+    '<div class="grp"><div class="t">' + t('set.markup').toUpperCase() + '</div><div class="card">' +
+      '<div class="srow"><span class="ico">%</span><div class="mid"><b>' + t('set.markup') + '</b>' +
+        '<span>' + t('set.markupSub', {p: S.markup.pct}) + '</span></div>' +
+        '<button class="switch ' + (S.markup.on ? 'on' : '') + '" data-act="markup"></button></div>' +
+    '</div></div>' +
+
+    '<div class="grp"><div class="t">' + t('set.data').toUpperCase() + '</div><div class="card">' +
+      '<div class="srow link" data-act="import"><span class="ico">↓</span><div class="mid"><b>' + t('set.import') + '</b></div><span class="rv">.json ›</span></div>' +
+      '<div class="srow link" data-act="exportJson"><span class="ico">↗</span><div class="mid"><b>' + t('set.exportJson') + '</b></div><span class="rv">.json ›</span></div>' +
+    '</div></div>' +
+
+    '<div class="grp"><div class="t">' + t('set.about').toUpperCase() + '</div><div class="card">' +
+      '<div class="srow"><span class="ico">F</span><div class="mid"><b>FlowFX</b><span>' + t('set.about') + '</span></div>' +
+        '<span class="rv">' + t('set.version') + ' ' + APP_VER + '</span></div>' +
+    '</div></div>' +
+    '<div class="ver">FlowFX · ' + APP_VER + '</div>';
+}
+
+/* ---------- Tabbar & 总渲染 ---------- */
+const TABS = [
+  {id:'convert', icon:'convert', label:'nav.convert'},
+  {id:'markets', icon:'market', label:'nav.markets'},
+  {id:'favs', icon:'heart', label:'nav.favs'},
+  {id:'settings', icon:'gear', label:'nav.settings'}
+];
+function renderTabbar(){
+  $('#tabbar').innerHTML = TABS.map(tb =>
+    '<button class="tab ' + (UI.tab === tb.id ? 'on' : '') + '" data-tab="' + tb.id + '">' +
+      svg(tb.icon) + '<span>' + t(tb.label) + '</span></button>').join('');
+}
+function render(){
+  renderTabbar();
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + UI.tab));
+  if(UI.tab === 'convert') renderConvert();
+  if(UI.tab === 'markets') renderMarkets();
+  if(UI.tab === 'favs') renderFavs();
+  if(UI.tab === 'settings') renderSettings();
+}
+function go(tab){
+  if(UI.tab === tab) return;
+  UI.tab = tab;
+  render();
+  vibrate(8);
+}
+/* ============================================================================
+   G. 弹层
+   ============================================================================ */
+function openSheet(opt){
+  const sh = $('#sheet');
+  sh.innerHTML = '<div class="grab"></div>' +
+    '<div class="sh"><div><b>' + opt.title + '</b>' + (opt.sub ? '<p>' + opt.sub + '</p>' : '') + '</div>' +
+    '<button class="x" data-close>' + svg('close') + '</button></div>' +
+    '<div class="body">' + opt.body + '</div>';
+  sh.dataset.kind = opt.kind || '';
+  $('#mask').classList.add('on');
+  sh.classList.add('on');
+}
+function closeSheet(){
+  $('#mask').classList.remove('on');
+  $('#sheet').classList.remove('on');
+}
+
+/* 货币选择 */
+function pickListHtml(q){
+  q = (q || '').trim().toLowerCase();
+  const hit = c => !q || c.code.toLowerCase().includes(q) ||
+    Object.values(c.name).some(n => n.toLowerCase().includes(q));
+  const group = (title, arr) => {
+    const list = arr.filter(hit);
+    if(!list.length) return '';
+    return '<div class="group-t">' + title + '</div>' + list.map(c =>
+      '<div class="pick" data-picker-code="' + c.code + '">' + avatar(c.code) +
+        '<div class="mid"><b>' + c.code + '</b><span>' + esc(nameOf(c.code)) + '</span></div>' +
+        (c.code === UI[UI.pickSide] ? '<span class="chk">✓</span>' : '') + '</div>').join('');
+  };
+  const html = group(t('pick.fiat'), FIAT) + group(t('pick.crypto'), CRYPTO);
+  return html || '<div class="empty">' + t('search.none') + '</div>';
+}
+function openPicker(side){
+  UI.pickSide = side;
+  const other = side === 'from' ? UI.to : UI.from;
+  openSheet({
+    title: t('pick.title'),
+    sub: nameOf(UI[side]) + ' · ' + UI[side],
+    kind:'picker',
+    body:'<div class="search">' + svg('search') + '<input id="pickSearch" placeholder="' + t('search.placeholder') + '"></div>' +
+         '<div id="pickBody">' + pickListHtml('') + '</div>'
+  });
+  const inp = $('#pickSearch');
+  inp.addEventListener('input', () => { $('#pickBody').innerHTML = pickListHtml(inp.value); });
+  setTimeout(() => { try{ inp.focus(); }catch(e){} }, 260);
+}
+function chooseCurrency(code){
+  const side = UI.pickSide;
+  const prev = UI[side];
+  if(code === UI[side]){ closeSheet(); return; }
+  if(side === 'from'){
+    if(code === UI.to) UI.to = prev;
+    UI.from = code;
+  }else{
+    if(code === UI.from) UI.from = prev;
+    UI.to = code;
+  }
+  closeSheet();
+  saveUi();
+  render();
+  vibrate(10);
+}
+
+/* 数据源选择 */
+function openSource(kind){
+  const opts = kind === 'fiat'
+    ? [['ecb','ECB','src.official'],
+       ['frankfurter','Frankfurter','src.free'],
+       ['fred','FRED','src.needkey'],
+       ['custom', t('set.customApi'), 'src.custom']]
+    : [['binance','Binance','src.primary'],
+       ['coinpaprika','CoinPaprika','src.free'],
+       ['coinlore','CoinLore','src.free'],
+       ['coingecko','CoinGecko Demo','src.needkey'],
+       ['cdn','CDN','src.backup']];
+  openSheet({
+    title: kind === 'fiat' ? t('set.fiatSource') : t('set.cryptoSource'),
+    sub: kind === 'fiat' ? 'Frankfurter → ExchangeRate-API → CDN' : 'Binance → CoinPaprika → CoinLore',
+    kind:'source',
+    body: opts.map(([id, name, tag]) => {
+      const cur = kind === 'fiat' ? S.fiatSource : S.cryptoSource;
+      return '<div class="pick" data-source="' + kind + ':' + id + '">' +
+        '<div class="mid"><b>' + name + ' <i class="kind">' + t(tag) + '</i></b>' +
+        '<span>' + esc(provDesc(id)) + '</span></div>' +
+        (cur === id ? '<span class="chk">✓</span>' : '') + '</div>';
+    }).join('')
+  });
+}
+
+/* 语言 */
+function openLang(){
+  const langs = [['zh-Hans','简体中文','zh-CN'],['zh-Hant','繁體中文','zh-TW'],['en','English','en-US'],['ja','日本語','ja-JP']];
+  openSheet({
+    title: t('set.language'), sub: t('set.langSub'),
+    kind:'lang',
+    body: langs.map(([id, label, tag]) =>
+      '<div class="pick" data-lang="' + id + '"><div class="mid"><b>' + label + '</b><span>' + tag + '</span></div>' +
+      (S.lang === id ? '<span class="chk">✓</span>' : '') + '</div>').join('')
+  });
+}
+
+/* 自定义 API */
+function openApi(){
+  openSheet({
+    title: t('api.title'), sub: 'GET · JSON', kind:'api',
+    body:'<div class="group-t">' + t('api.url') + '</div>' +
+      '<div class="search"><input id="apiUrl" placeholder="https://api.example.com/rates" value="' + esc(S.customApi.url) + '"></div>' +
+      '<div class="group-t">' + t('api.key') + '</div>' +
+      '<div class="search"><input id="apiKey" type="password" placeholder="sk-..." value="' + esc(S.customApi.key) + '"></div>' +
+      '<p style="font-size:9.5px;line-height:1.7;color:var(--ink-3);margin:6px 2px 14px">' + t('api.hint') + '</p>' +
+      '<button class="btn" id="apiSave">' + t('api.save') + '</button>'
+  });
+  $('#apiSave').addEventListener('click', () => {
+    S.customApi.url = $('#apiUrl').value.trim();
+    S.customApi.key = $('#apiKey').value.trim();
+    saveSettings(); closeSheet(); render(); toast(t('toast.saved'));
+  });
+}
+
+/* 导出 */
+function exportPayload(maskKey){
+  const payload = {
+    app:'FlowFX', version:1, exportedAt:new Date().toISOString(),
+    settings:{
+      theme:S.theme, lang:S.lang, fiatSource:S.fiatSource, cryptoSource:S.cryptoSource,
+      precision:S.precision, markup:S.markup,
+      customApi:{ url:S.customApi.url, key: maskKey ? '' : S.customApi.key, masked: !!maskKey }
+    },
+    favorites: FAVS.slice().sort((a,b)=>a.order-b.order).map(f => ({id:f.id, base:f.base, quote:f.quote, order:f.order}))
+  };
+  return JSON.stringify(payload, null, 2);
+}
+function openExport(){
+  const txt = exportPayload(true);
+  openSheet({
+    title: t('set.exportJson'), sub: t('exp.masked'), kind:'export',
+    body:'<div class="pre">' + esc(txt) + '</div>' +
+      '<div class="btn-row"><button class="btn ghost" id="exCopy">' + t('common.copy') + '</button>' +
+      '<button class="btn" id="exDl">' + svg('download') + ' JSON</button></div>'
+  });
+  $('#exCopy').addEventListener('click', async () => {
+    try{ await navigator.clipboard.writeText(txt); toast(t('toast.copied')); }
+    catch(e){ toast(t('toast.failed')); }
+  });
+  $('#exDl').addEventListener('click', () => {
+    download('flowfx-config.json', txt, 'application/json');
+    toast(t('toast.exported'));
+  });
+}
+function exportCsv(){
+  const lines = ['pair,base,quote,rate,kind,updated'];
+  FAVS.slice().sort((a,b)=>a.order-b.order).forEach(f => {
+    const dp = pairDp(f.base, f.quote);
+    const rate = dstr(pairRate(f.base, f.quote, RATES), dp, true);
+    lines.push([f.base + '/' + f.quote, f.base, f.quote, rate, favKind(f), nowLabel()].join(','));
+  });
+  const meta = RATES.meta.fiat;
+  lines.push('', '# FlowFX export, source=' + meta.provider + ', updated=' + (meta.at ? new Date(meta.at).toISOString() : ''));
+  download('flowfx-favorites.csv', '\ufeff' + lines.join('\n'), 'text/csv;charset=utf-8');
+  toast(t('toast.exported'));
+}
+function download(name, text, mime){
+  const blob = new Blob([text], {type:mime});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+
+/* 导入 */
+function openImport(){
+  let input = $('#fileInput');
+  if(!input){
+    input = document.createElement('input');
+    input.type = 'file'; input.accept = '.json,.csv,application/json,text/csv'; input.id = 'fileInput'; input.hidden = true;
+    document.body.appendChild(input);
+    input.addEventListener('change', handleImportFile);
+  }
+  input.value = '';
+  input.click();
+}
+function parseCsvFavs(text){
+  const lines = text.replace(/^\ufeff/, '').split(/\r?\n/).filter(l => l.trim() && l[0] !== '#');
+  if(lines.length < 2) return null;
+  const cols = lines[0].split(',').map(s => s.trim().toLowerCase());
+  const ib = cols.indexOf('base'), iq = cols.indexOf('quote');
+  if(ib < 0 || iq < 0) return null;
+  const favs = [];
+  for(let i = 1; i < lines.length; i++){
+    const c = lines[i].split(',');
+    const b = (c[ib] || '').trim().toUpperCase(), q = (c[iq] || '').trim().toUpperCase();
+    if(ALL[b] && ALL[q]) favs.push({id:'c' + i, base:b, quote:q, order:favs.length});
+  }
+  return favs.length ? favs : null;
+}
+function handleImportFile(e){
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const text = String(reader.result || '');
+    let obj = null;
+    try{ obj = JSON.parse(text); }catch(err){}
+    if(obj && obj.app === 'FlowFX' && obj.settings && Array.isArray(obj.favorites)){
+      showImportPreview(obj);
+      return;
+    }
+    const favs = parseCsvFavs(text);
+    if(favs){ showImportPreview({app:'FlowFX', settings:null, favorites:favs, csv:true}); return; }
+    toast(t('imp.invalid'));
+  };
+  reader.readAsText(file);
+}
+function showImportPreview(obj){
+  const hasSettings = !!obj.settings;
+  const nSettings = hasSettings ? Object.keys(obj.settings).length : 0;
+  const nFav = obj.favorites.length;
+  const themeLabel = hasSettings
+    ? ({system:t('set.themeSystem'), light:t('set.light'), dark:t('set.dark')}[obj.settings.theme] || obj.settings.theme)
+    : '—';
+  const rows = hasSettings ? [
+    ['theme', themeLabel],
+    ['lang', obj.settings.lang],
+    ['fiatSource', obj.settings.fiatSource],
+    ['cryptoSource', obj.settings.cryptoSource],
+    ['precision', JSON.stringify(obj.settings.precision || {})],
+    ['favorites', String(nFav)]
+  ] : [['file', 'CSV'], ['favorites', String(nFav)]];
+  openSheet({
+    title: t('imp.title'),
+    sub: hasSettings ? t('imp.keys', {n:nSettings, m:nFav}) : t('imp.csvOnly', {m:nFav}),
+    kind:'import',
+    body:'<div class="diff">' + rows.map(([k, v]) =>
+        '<div class="dr"><b>' + esc(k) + '</b><span>' + esc(v == null ? '—' : v) + '</span></div>').join('') + '</div>' +
+      '<div class="btn-row"><button class="btn ghost" data-close>' + t('imp.cancel') + '</button>' +
+      '<button class="btn" id="impOk">' + t('imp.confirm') + '</button></div>'
+  });
+  $('#impOk').addEventListener('click', () => {
+    if(hasSettings){
+      S = Object.assign({}, DEFAULT_SETTINGS, obj.settings);
+      S.precision = Object.assign({}, DEFAULT_SETTINGS.precision, obj.settings.precision || {});
+      S.markup = Object.assign({}, DEFAULT_SETTINGS.markup, obj.settings.markup || {});
+      S.customApi = Object.assign({}, DEFAULT_SETTINGS.customApi, obj.settings.customApi || {});
+    }
+    FAVS = obj.favorites.map((f, i) => ({id:f.id || ('f' + i), base:f.base, quote:f.quote, order:typeof f.order === 'number' ? f.order : i}))
+      .filter(f => ALL[f.base] && ALL[f.quote]);
+    saveSettings(); saveFavs(); applyTheme(); syncHtmlLang();
+    closeSheet(); render(); toast(t('toast.imported'));
+  });
+}
+
+/* 诊断 */
+function openDiag(){
+  const f = RATES.meta.fiat, c = RATES.meta.crypto;
+  const row = (k, v) => '<div class="dr"><b>' + k + '</b><span>' + esc(v) + '</span></div>';
+  openSheet({
+    title: t('diag.title'), kind:'diag',
+    body:'<div class="diff">' +
+      row(t('diag.fiat'), provLabel(f.provider) + ' · ' + natureLabel(f.nature) + (f.degraded ? ' · ' + t('meta.degraded') : '')) +
+      row(t('diag.crypto'), provLabel(c.provider) + ' · ' + natureLabel(c.nature) + (c.degraded ? ' · ' + t('meta.degraded') : '')) +
+      row(t('diag.cache'), (f.at ? nowLabel(new Date(f.at)) : '—')) +
+      row('precision', S.precision.mode + ' / ' + S.precision.fiat + ':' + S.precision.crypto) +
+      row('locale', S.lang + ' · ' + navigator.language) +
+      row('favs', String(FAVS.length)) +
+      row('online', navigator.onLine ? 'true' : 'false') +
+      '</div>' +
+      '<div class="group-t">logs</div>' +
+      '<div class="pre">' + esc((RATES.log || []).join('\n') || '—') + '</div>' +
+      '<div class="btn-row"><button class="btn ghost" id="diagRefresh">' + svg('refresh') + t('toast.updated') + '</button>' +
+      '<button class="btn" data-close>' + t('common.done') + '</button></div>'
+  });
+  $('#diagRefresh').addEventListener('click', () => { closeSheet(); loadRates(true); });
+}
+
+/* ============================================================================
+   H. 数据：多源 + 降级
+   ============================================================================ */
+function logLine(msg){
+  RATES.log = RATES.log || [];
+  RATES.log.unshift(nowLabel() + '  ' + msg);
+  RATES.log = RATES.log.slice(0, 24);
+}
+async function fetchJSON(url, ms){
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms || 5000);
+  try{
+    const res = await fetch(url, {signal:ctrl.signal, cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  }finally{ clearTimeout(timer); }
+}
+/* fiat: 各源都返回「1 CNY = x 外币」，统一取倒数换成「1 外币 = x CNY」 */
+function invertRates(src){
+  const map = {};
+  Object.keys(src || {}).forEach(k => {
+    const code = k.toUpperCase(), v = Number(src[k]);
+    if(ALL[code] && ALL[code].kind === 'fiat' && isFinite(v) && v > 0){
+      map[code] = dstr(ddiv(D('1'), D(String(v)), 12), 12, true);
+    }
+  });
+  if(Object.keys(map).length < 3) throw new Error('empty');
+  return map;
+}
+const FIAT_TIERS = [
+  {id:'frankfurter', name:'Frankfurter', nature:'daily',
+   run: async () => invertRates((await fetchJSON('https://api.frankfurter.app/latest?from=CNY', 4500)).rates)},
+  {id:'erapi', name:'ExchangeRate-API', nature:'daily',
+   run: async () => {
+     const j = await fetchJSON('https://open.er-api.com/v6/latest/CNY', 4500);
+     if(j.result !== 'success') throw new Error('bad payload');
+     return invertRates(j.rates);
+   }},
+  {id:'cdn', name:'CDN', nature:'daily',
+   run: async () => {
+     const j = await fetchJSON('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.json', 5000);
+     return invertRates(j.cny || j);
+   }}
+];
+async function loadFiat(){
+  const applyFiat = (provider, map, nature, degraded) => {
+    const f = {};
+    FIAT.forEach(c => { f[c.code] = c.cny; });
+    Object.assign(f, map);
+    f.CNY = '1';
+    RATES.fiat = f;
+    RATES.meta.fiat = {provider, at:Date.now(), nature, degraded, error:''};
+  };
+  /* 0. 自定义接口（用户显式选择才用） */
+  if(S.fiatSource === 'custom' && S.customApi.url){
+    try{
+      const j = await fetchJSON(S.customApi.url, 6000);
+      const map = invertRates(j.rates || j.data || j);
+      applyFiat('Custom', map, 'live', false);
+      logLine('fiat: custom ok · ' + Object.keys(map).length + ' pairs');
+      return;
+    }catch(e){ logLine('fiat: custom failed ' + e.message); }
+  }
+  /* 1. 按降级链依次尝试 */
+  const startAt = Math.max(0, FIAT_TIERS.findIndex(t => t.id === (S.fiatSource === 'ecb' ? 'frankfurter' : S.fiatSource)));
+  for(let i = startAt; i < FIAT_TIERS.length; i++){
+    const tier = FIAT_TIERS[i];
+    try{
+      const map = await tier.run();
+      const degraded = i !== startAt || S.fiatSource === 'ecb' || S.fiatSource === 'fred';
+      applyFiat(tier.name, map, tier.nature, degraded);
+      logLine('fiat: ' + tier.id + ' ok · ' + Object.keys(map).length + ' pairs');
+      return;
+    }catch(e){
+      logLine('fiat: ' + tier.id + ' failed · ' + e.message);
+    }
+  }
+  /* 2. 本地缓存 / 快照兜底 */
+  const snap = {};
+  FIAT.forEach(c => { snap[c.code] = c.cny; });
+  applyFiat('Snapshot', snap, 'demo', true);
+  logLine('fiat: snapshot fallback');
+}
+const PAPRIKA = {BTC:'btc-bitcoin', ETH:'eth-ethereum', USDT:'usdt-tether', BNB:'bnb-binance-coin',
+                 SOL:'sol-solana', XRP:'xrp-xrp', DOGE:'doge-dogecoin', ADA:'ada-cardano'};
+async function cryptoBinance(){
+  const symbols = CRYPTO.filter(c => c.code !== 'USDT').map(c => '"' + c.code + 'USDT"');
+  const url = 'https://api.binance.com/api/v3/ticker/24hr?symbols=' + encodeURIComponent('[' + symbols.join(',') + ']');
+  const arr = await fetchJSON(url, 5000);
+  if(!Array.isArray(arr)) throw new Error('bad payload');
+  const map = {USDT:'1'}, chg = {USDT:'0.01'};
+  arr.forEach(it => {
+    const code = String(it.symbol).replace('USDT', '');
+    if(ALL[code] && Number(it.lastPrice) > 0){
+      map[code] = String(Number(it.lastPrice));
+      chg[code] = String(Number(it.priceChangePercent).toFixed(2));
+    }
+  });
+  if(Object.keys(map).length < 3) throw new Error('empty');
+  return {map, chg};
+}
+async function cryptoPaprika(){
+  const codes = CRYPTO.filter(c => c.code !== 'USDT').map(c => c.code);
+  const rows = await Promise.all(codes.map(async code => {
+    const j = await fetchJSON('https://api.coinpaprika.com/v1/tickers/' + PAPRIKA[code] + '?quotes=USD', 7000);
+    const q = j.quotes && j.quotes.USD;
+    if(!q || !(q.price > 0)) throw new Error('empty ' + code);
+    return [code, String(q.price), String(Number(q.percent_change_24h || 0).toFixed(2))];
+  }));
+  const map = {USDT:'1'}, chg = {USDT:'0.01'};
+  rows.forEach(([code, price, c]) => { map[code] = price; chg[code] = c; });
+  return {map, chg};
+}
+async function cryptoLore(){
+  const j = await fetchJSON('https://api.coinlore.net/api/tickers/?start=0&limit=100', 6000);
+  const arr = j && j.data;
+  if(!Array.isArray(arr)) throw new Error('bad payload');
+  const map = {USDT:'1'}, chg = {USDT:'0.01'};
+  arr.forEach(it => {
+    const code = String(it.symbol || '').toUpperCase();
+    if(ALL[code] && ALL[code].kind === 'crypto' && Number(it.price_usd) > 0){
+      map[code] = String(Number(it.price_usd));
+      chg[code] = String(Number(it.percent_change_24h || 0).toFixed(2));
+    }
+  });
+  if(Object.keys(map).length < 3) throw new Error('empty');
+  return {map, chg};
+}
+const CRYPTO_TIERS = [
+  {id:'binance', name:'Binance', nature:'live', run:cryptoBinance},
+  {id:'coinpaprika', name:'CoinPaprika', nature:'live', run:cryptoPaprika},
+  {id:'coinlore', name:'CoinLore', nature:'live', run:cryptoLore}
+];
+async function loadCrypto(){
+  const sel = S.cryptoSource === 'coingecko' ? 'binance' : S.cryptoSource === 'cdn' ? 'coinlore' : S.cryptoSource;
+  const startAt = Math.max(0, CRYPTO_TIERS.findIndex(t => t.id === sel));
+  for(let i = startAt; i < CRYPTO_TIERS.length; i++){
+    const tier = CRYPTO_TIERS[i];
+    try{
+      const { map, chg } = await tier.run();
+      RATES.crypto = map;
+      RATES.cryptoChg = chg;
+      RATES.meta.crypto = {provider:tier.name, at:Date.now(), nature:tier.nature,
+        degraded: i !== startAt || S.cryptoSource === 'coingecko' || S.cryptoSource === 'cdn', error:''};
+      logLine('crypto: ' + tier.id + ' ok · ' + (Object.keys(map).length - 1) + ' symbols');
+      return;
+    }catch(e){
+      logLine('crypto: ' + tier.id + ' failed · ' + e.message);
+    }
+  }
+  const snap = {}, chg = {};
+  CRYPTO.forEach(c => { snap[c.code] = c.usdt; chg[c.code] = c.chg; });
+  RATES.crypto = snap; RATES.cryptoChg = chg;
+  RATES.meta.crypto = {provider:'Snapshot', at:null, nature:'demo', degraded:true, error:''};
+  logLine('crypto: snapshot fallback');
+}
+async function loadRates(force){
+  await Promise.all([loadFiat(), loadCrypto()]);
+  Object.keys(_seriesCache).forEach(k => delete _seriesCache[k]);
+  S.lastUpdated = Date.now();
+  saveSettings();
+  render();
+}
+
+/* ============================================================================
+   I. 交互
+   ============================================================================ */
+function applyTheme(){
+  const dark = S.theme === 'dark' || (S.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const m = document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content', dark ? '#171226' : '#F4F0FF');
+  try{
+    if(window.FlowFXTheme && window.FlowFXTheme.setTheme) window.FlowFXTheme.setTheme(dark ? 'dark' : 'light');
+  }catch(e){}
+}
+function syncHtmlLang(){
+  document.documentElement.lang = S.lang;
+}
+function setLang(code){
+  S.lang = code;
+  saveSettings(); syncHtmlLang(); render();
+  vibrate(10);
+}
+function toggleFav(base, quote){
+  const i = FAVS.findIndex(f => f.base === base && f.quote === quote);
+  if(i >= 0){
+    FAVS.splice(i, 1);
+    saveFavs(); toast(t('toast.favRemoved'));
+  }else{
+    FAVS.push({id:'f' + Date.now().toString(36), base, quote, order: FAVS.length});
+    saveFavs(); toast(t('toast.favAdded'));
+  }
+  vibrate(12);
+  return i < 0;
+}
+
+document.addEventListener('click', e => {
+  if(e.target.closest('#densityBtn')){ toggleDensity(); return; }
+  if(_lpFired){ _lpFired = false; return; }   // 长按切模式后，别再触发复制
+  const el = e.target.closest('[data-tab],[data-tab-jump],[data-pick],[data-range],[data-fav-toggle],[data-fav-load],[data-star],[data-unfav],[data-mtab],[data-sort],[data-ffilter],[data-act],[data-theme-set],[data-digit],[data-close],[data-picker-code],[data-source],[data-lang],[data-copy],[data-pairfav],[data-density-set]');
+  if(!el) return;
+
+  if(el.dataset.tab){ go(el.dataset.tab); return; }
+  if(el.dataset.tabJump){ go(el.dataset.tabJump); return; }
+  if(el.dataset.close !== undefined){ closeSheet(); return; }
+  if(el.dataset.pick){ openPicker(el.dataset.pick); return; }
+  if(el.dataset.pickerCode){ chooseCurrency(el.dataset.pickerCode); return; }
+
+  if(el.dataset.range){
+    UI.range = el.dataset.range;
+    saveUi();
+    renderConvert();
+    return;
+  }
+  if(el.dataset.favToggle){
+    const [b, q] = el.dataset.favToggle.split('|');
+    toggleFav(b, q);
+    renderConvert();
+    return;
+  }
+  if(el.dataset.pairfav){
+    toggleFav(UI.from, UI.to);
+    renderConvert();
+    return;
+  }
+  if(el.dataset.densitySet){
+    UI.compact = el.dataset.densitySet === 'compact';
+    saveUi();
+    render();
+    return;
+  }
+  if(el.dataset.favLoad){
+    const [b, q] = el.dataset.favLoad.split('|');
+    UI.from = b; UI.to = q;
+    saveUi();
+    go('convert');
+    render();
+    return;
+  }
+  if(el.dataset.star){
+    const code = el.dataset.star;
+    const quote = ALL[code].kind === 'crypto' ? 'USDT' : 'CNY';
+    toggleFav(code, quote);
+    renderMarkets();
+    return;
+  }
+  if(el.dataset.unfav){
+    const f = FAVS.find(x => x.id === el.dataset.unfav);
+    if(f){ toggleFav(f.base, f.quote); renderFavs(); }
+    return;
+  }
+  if(el.dataset.mtab){ UI.marketTab = el.dataset.mtab; renderMarkets(); return; }
+  if(el.dataset.sort){
+    if(UI.sort === el.dataset.sort) UI.sortDir *= -1;
+    else { UI.sort = el.dataset.sort; UI.sortDir = 1; }
+    renderMarkets(); return;
+  }
+  if(el.dataset.ffilter){ UI.favFilter = el.dataset.ffilter; renderFavs(); return; }
+
+  if(el.dataset.themeSet){
+    S.theme = el.dataset.themeSet;
+    saveSettings(); applyTheme(); renderSettings(); return;
+  }
+  if(el.dataset.lang){ setLang(el.dataset.lang); closeSheet(); return; }
+  if(el.dataset.source){
+    const [kind, id] = el.dataset.source.split(':');
+    if(kind === 'fiat') S.fiatSource = id; else S.cryptoSource = id;
+    saveSettings(); closeSheet(); render(); loadRates(true); return;
+  }
+  if(el.dataset.digit){
+    const [k, d] = el.dataset.digit.split(':');
+    const next = Math.max(2, Math.min(12, (+S.precision[k]) + (+d)));
+    S.precision[k] = next;
+    saveSettings(); renderSettings(); return;
+  }
+  if(el.dataset.act){
+    const a = el.dataset.act;
+    if(a === 'lang') return openLang();
+    if(a === 'fiatSource') return openSource('fiat');
+    if(a === 'cryptoSource') return openSource('crypto');
+    if(a === 'api') return openApi();
+    if(a === 'import') return openImport();
+    if(a === 'exportJson') return openExport();
+    if(a === 'exportCsv') return exportCsv();
+    if(a === 'diag') return openDiag();
+    if(a === 'precisionMode'){
+      S.precision.mode = S.precision.mode === 'auto' ? 'custom' : 'auto';
+      saveSettings(); renderSettings(); return;
+    }
+    if(a === 'trim'){ S.precision.trim = !S.precision.trim; saveSettings(); renderSettings(); return; }
+    if(a === 'markup'){ S.markup.on = !S.markup.on; saveSettings(); render(); return; }
+  }
+  if(el.dataset.copy){
+    const val = el.dataset.copy;
+    (async () => {
+      try{ await navigator.clipboard.writeText(val); toast(t('toast.copiedResult')); }
+      catch(err){ toast(t('toast.failed')); }
+    })();
+    return;
+  }
+});
+
+document.addEventListener('input', e => {
+  if(e.target.id === 'amtFrom'){
+    let v = e.target.value.replace(/[^\d.]/g, '');
+    const i = v.indexOf('.');
+    if(i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '');
+    v = v.slice(0, 16);
+    e.target.value = v;
+    UI.amount = v || '0';
+    updateResult();
+    saveUi();
+  }
+});
+
+/* 长按结果：切换简洁 / 精确 */
+let _lpTimer = null, _lpFired = false;
+document.addEventListener('pointerdown', e => {
+  if(!e.target.closest('#amtTo')) return;
+  _lpFired = false;
+  clearTimeout(_lpTimer);
+  _lpTimer = setTimeout(() => { _lpFired = true; toggleDensity(); }, 550);
+}, true);
+['pointerup','pointercancel','pointerleave','scroll'].forEach(ev =>
+  document.addEventListener(ev, () => clearTimeout(_lpTimer), true));
+
+/* 失焦归一化：100.00 → 100 */
+document.addEventListener('blur', e => {
+  if(!e.target || e.target.id !== 'amtFrom') return;
+  const nv = normAmount(e.target.value);
+  if(e.target.value !== nv) e.target.value = nv;
+  UI.amount = nv || '0';
+  saveUi();
+  updateResult();
+}, true);
+
+$('#mask').addEventListener('click', closeSheet);
+
+/* 交换 */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('#swapBtn');
+  if(!btn) return;
+  btn.classList.add('spin');
+  setTimeout(() => btn.classList.remove('spin'), 480);
+  const from = UI.from;
+  UI.from = UI.to; UI.to = from;
+  UI.amount = normAmount(UI.amount);
+  saveUi();
+  renderConvert();
+  vibrate(10);
+});
+
+/* 首屏 */
+function boot(){
+  loadSettings();
+  loadUi();
+  const tokens = (location.hash || '').replace('#', '').split(',').filter(Boolean);
+  tokens.forEach(tk => {
+    if(['convert','markets','favs','settings'].includes(tk)) UI.tab = tk;
+    if(tk === 'dark') S.theme = 'dark';
+    if(tk === 'light') S.theme = 'light';
+    if(tk === 'hant') S.lang = 'zh-Hant';
+    if(tk === 'en') S.lang = 'en';
+    if(tk === 'ja') S.lang = 'ja';
+  });
+  applyTheme();
+  syncHtmlLang();
+  if(!UI.amount) UI.amount = '100000';
+  render();
+  if(tokens.includes('picker')) setTimeout(() => openPicker('from'), 500);
+  if(tokens.includes('api')) setTimeout(() => openApi(), 500);
+  loadRates(true);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if(S.theme === 'system') applyTheme();
+  });
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+</script>
+</body>
+</html>
