@@ -17,29 +17,16 @@
 ## 架构
 
 ```
-┌──────────────────────────────────────────┐
-│ Android WebView 壳（MainActivity.java）   │
-│  · 单 Activity，无第三方依赖              │
-│  · 全屏、沉浸式状态栏、按返回键回退       │
-└───────────────┬──────────────────────────┘
-                │ loadUrl("file:///android_asset/index.html")
-┌───────────────▼──────────────────────────┐
-│ 内置单页界面（assets/index.html）         │
-│  · 原生 JS，无框架、无构建，单文件自包含  │
-│  · 内嵌 MiSans 字体子集（Regular/Medium/  │
-│    Bold），数字走 tnum 等宽               │
-│  · 四视图：换算 / 行情 / 收藏 / 设置      │
-│  · 状态存 localStorage，重渲染驱动        │
-└───────────────┬──────────────────────────┘
-                │ HTTPS fetch + 多源降级
-┌───────────────▼──────────────────────────┐
-│ 数据层                                    │
-│  · 法币：Frankfurter → ExchangeRate-API   │
-│    → jsDelivr currency-api → 内置快照     │
-│  · 加密：Binance → CoinPaprika → CoinLore → 内置快照 │
-│    → CDN → 内置快照                       │
-│  · 自定义 API：预设 + 自动探测汇率层级    │
-└──────────────────────────────────────────┘
+Android WebView 壳 · MainActivity.java        单 Activity，无第三方依赖；沉浸式状态栏、返回键回退
+        │
+        │  loadUrl("https://appassets.androidplatform.net/index.html")，从 assets 直读
+        ▼
+内置单页界面 · assets/index.html              原生 JS，无框架、无构建；内嵌 MiSans 字体子集，
+        │                                      数字走 tnum 等宽；四视图 + localStorage 状态
+        │  HTTPS fetch，多源降级
+        ▼
+数据层                                        法币 / 加密双链路，最后回落内置快照；
+                                               自定义 API 走预设 + 自动探测
 ```
 
 技术要点：

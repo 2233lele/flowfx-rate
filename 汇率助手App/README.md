@@ -54,6 +54,6 @@ pwsh -File .\build-apk.ps1
 - 页面走 `https://appassets.androidplatform.net/index.html` 虚拟源，通过 `shouldInterceptRequest` 从 assets 直读，因此 `localStorage`、`fetch` 都按正常规则工作（不依赖 `file://`）。
 - 开启 JS、DOM Storage，关闭缩放与文本缩放，竖屏锁定。
 - 启动画面只有与页面同色的浅紫蓝渐变（无头像），首帧到达即切换到 WebView。
-- 网页切换深/浅主题时通过 `FlowFXTheme.setTheme()` 桥接同步状态栏与导航栏配色和图标明暗。
+- 界面切换深/浅主题时通过 `FlowFXTheme.setTheme()` 桥接同步状态栏与导航栏配色和图标明暗。
 - 返回键：能后退就后退，退到首页再按一次退到后台。
 - 自适应图标（白底 + 圆形头像），Android 8 以下回退到方形 / 圆形 PNG。
