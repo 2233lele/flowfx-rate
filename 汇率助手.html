@@ -508,6 +508,70 @@ html[data-theme="dark"] .toast{background:rgba(58,58,84,.96);}
 .diff .dr:first-child{border-top:0;}
 .diff .dr b{font-weight:700;}
 .diff .dr span{color:var(--ink-3);}
+/* ============================================================
+   2.1 字号整体上调（可读性）
+   ============================================================ */
+.hd h1{font-size:27px;}
+.hd p{font-size:12px;}
+.hd .rv{font-size:11px;}
+.cur-txt b{font-size:16px;}
+.cur-txt i{font-size:11.5px;}
+.eq2{font-size:14px;}
+.density{font-size:10px;}
+.eq{font-size:11px;}
+.eq.est{font-size:11.5px;}
+.meta{font-size:11px;}
+.meta .tag{font-size:10px;}
+.blk .f{font-size:12px;}
+.blk .l,.blk .favcur{font-size:11.5px;}
+.fav-card .pair{font-size:12px;}
+.fav-card .rate{font-size:16px;}
+.fav-card .chg{font-size:10.5px;}
+.cc-title{font-size:13.5px;}
+.cc-pair{font-size:11px;}
+.pr b{font-size:20px;}
+.pr i{font-size:11px;}
+.seg span{font-size:11.5px;}
+.seg.big span{font-size:12.5px;}
+.axis span,.stat span{font-size:9.5px;}
+.note{font-size:9px;}
+.tip{font-size:10.5px;}
+.tip b{font-size:12px;}
+.mk-head h1{font-size:25px;}
+.mk-head p{font-size:11.5px;}
+.sortrow .lb{font-size:11px;}
+.sorts b{font-size:10.5px;}
+.row .mid b{font-size:13px;}
+.row .mid b i{font-size:10px;}
+.row .mid .sub{font-size:9.5px;}
+.row .val b{font-size:13.5px;}
+.row .val i{font-size:9.5px;}
+.fav-item .mid b{font-size:13.5px;}
+.fav-item .mid .sub{font-size:10px;}
+.fav-item .val{font-size:13px;}
+.fav-item .val i{font-size:9.5px;}
+.kind{font-size:9px;}
+.grp > .t{font-size:10.5px;}
+.srow .mid b{font-size:12.5px;}
+.srow .mid span{font-size:9.5px;}
+.srow .rv{font-size:10.5px;white-space:normal;line-height:1.4;text-align:right;max-width:152px;}
+.seg.theme span{font-size:11px;}
+.ver{font-size:9.5px;}
+.tab{font-size:9.5px;}
+.sheet .sh b{font-size:16px;}
+.sheet .sh p{font-size:11px;}
+.search input{font-size:13px;}
+.frow{font-size:13px;}
+.frow .rv{font-size:12px;}
+.api-note{font-size:10.5px;}
+.api-err{font-size:11px;}
+.pick .mid b{font-size:13.5px;}
+.pick .mid span{font-size:10px;}
+.sheet .group-t{font-size:10px;}
+.toast{font-size:12px;}
+.btn{font-size:13px;}
+.empty{font-size:13px;}
+.empty b{font-size:14px;}
 </style>
 </head>
 <body>
@@ -530,7 +594,7 @@ html[data-theme="dark"] .toast{background:rgba(58,58,84,.96);}
    ============================================================================ */
 const LS_KEY = 'flowfx.settings';
 const LS_FAV = 'flowfx.favs';
-const APP_VER = '2.0.0 (build 113)';
+const APP_VER = '2.1.0 (build 114)';
 
 /* 法币：price = 1 单位该币 = 多少 CNY（快照，联网后会被真实数据覆盖） */
 const FIAT = [
