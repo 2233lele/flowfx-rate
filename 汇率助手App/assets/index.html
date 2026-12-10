@@ -100,6 +100,39 @@ input{font-family:inherit;border:0;background:none;color:inherit;outline:none;}
 .view::-webkit-scrollbar{display:none;}
 .view.on{opacity:1;pointer-events:auto;transform:none;}
 
+/* 切换页面：轻微上浮 + 元素依次浮现 */
+@keyframes viewIn{from{opacity:0;transform:translateY(12px) scale(.995);}to{opacity:1;transform:none;}}
+.view.swapin{animation:viewIn .36s var(--ease) both;}
+.view.swapin > *{animation:viewIn .4s var(--ease) both;}
+.view.swapin > *:nth-child(2){animation-delay:.02s;}
+.view.swapin > *:nth-child(3){animation-delay:.04s;}
+.view.swapin > *:nth-child(4){animation-delay:.06s;}
+.view.swapin > *:nth-child(n+5){animation-delay:.08s;}
+
+/* 下拉刷新 */
+.ptr{
+  position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:40;
+  width:36px;height:36px;margin-left:-18px;border-radius:50%;display:grid;place-items:center;
+  background:var(--card);color:var(--brand);
+  box-shadow:0 10px 24px -12px rgba(40,30,90,.55),inset 0 0 0 1px rgba(120,120,160,.10);
+  transform:translateY(-54px) scale(.72);opacity:0;pointer-events:none;
+  will-change:transform,opacity;
+}
+.ptr svg{width:18px;height:18px;transform-origin:50% 50%;}
+.ptr.track{transition:none;}
+.ptr.hold{transition:transform .3s var(--spring),opacity .18s var(--ease);}
+.ptr.ready{background:linear-gradient(150deg,#7A6BFF,#5C5CFF 60%,#4FC3FF);color:#fff;
+  box-shadow:0 12px 26px -12px rgba(92,92,255,.9),inset 0 0 0 1px rgba(255,255,255,.25);}
+.ptr.load svg{animation:ptrspin .9s linear infinite;}
+.ptr.done{color:var(--up);}
+.ptr.done svg{animation:ptrpop .42s var(--spring) both;}
+@keyframes ptrspin{to{transform:rotate(360deg);}}
+@keyframes ptrpop{0%{transform:scale(.4);}60%{transform:scale(1.18);}100%{transform:scale(1);}}
+
+/* 刷新完成：卡片轻轻起伏一次 */
+@keyframes cardBump{0%{transform:scale(1);}32%{transform:scale(1.012);}100%{transform:scale(1);}}
+.convert.refreshed{animation:cardBump .58s var(--spring);}
+
 /* 头部 */
 .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:0 20px 14px;}
 .hd h1{margin:0;font-size:25px;line-height:1.15;font-weight:800;letter-spacing:-.02em;}
@@ -208,7 +241,8 @@ html[data-theme="dark"] .density.on{background:rgba(136,136,255,.18);color:#C7C7
 /* 收藏货币对：一屏两张、左右与换算卡对齐，可横向滑动 */
 .fav-scroll{
   display:flex;gap:10px;margin:0 16px;padding:2px 0 6px;overflow-x:auto;overflow-y:hidden;
-  scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:0;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab;
 }
 .fav-scroll::-webkit-scrollbar{display:none;}
 .fav-scroll .fav-card{flex:0 0 calc((100% - 10px) / 2);width:auto;min-width:0;scroll-snap-align:start;}
@@ -482,7 +516,7 @@ html[data-theme="dark"] .toast{background:rgba(58,58,84,.96);}
    ============================================================================ */
 const LS_KEY = 'flowfx.settings';
 const LS_FAV = 'flowfx.favs';
-const APP_VER = '1.8.0 (build 109)';
+const APP_VER = '1.9.0 (build 110)';
 
 /* 法币：price = 1 单位该币 = 多少 CNY（快照，联网后会被真实数据覆盖） */
 const FIAT = [
@@ -1695,6 +1729,14 @@ function go(tab){
   if(UI.tab === tab) return;
   UI.tab = tab;
   render();
+  const v = $('#view-' + tab);
+  if(v){
+    v.classList.remove('swapin');
+    void v.offsetWidth;
+    v.classList.add('swapin');
+    setTimeout(() => v.classList.remove('swapin'), 520);
+    try{ v.scrollTop = 0; }catch(e){}
+  }
   vibrate(8);
 }
 /* ============================================================================
@@ -2327,6 +2369,181 @@ document.addEventListener('click', e => {
   vibrate(10);
 });
 
+/* ============================================================================
+   下拉刷新 + 货币对滑动惯性
+   ============================================================================ */
+const PTR = {el:null, dy:0, loading:false, view:null};
+const PTR_MAX = 118, PTR_TRIGGER = 72;
+let _ptrTracking = false, _ptrPulling = false, _ptrY = 0, _ptrX = 0;
+let _mDown = false, _mDrag = false, _mY = 0, _mX = 0, _mView = null;
+
+function ptrMount(){
+  const el = document.createElement('div');
+  el.className = 'ptr';
+  el.innerHTML = svg('refresh');
+  $('#app').appendChild(el);
+  PTR.el = el;
+}
+function ptrPaint(raw){
+  const el = PTR.el; if(!el) return;
+  let d = raw * .62;
+  if(d > 78) d = 78 + (d - 78) * .42;
+  d = Math.min(d, PTR_MAX);
+  PTR.dy = d;
+  const k = Math.min(1, d / PTR_TRIGGER);
+  el.classList.add('track');
+  el.classList.toggle('ready', k >= 1);
+  el.style.transform = 'translateY(' + (d - 54) + 'px) scale(' + (0.72 + 0.28 * k) + ')';
+  el.style.opacity = String(0.18 + 0.82 * k);
+  const ic = el.querySelector('svg');
+  if(ic) ic.style.transform = 'rotate(' + (d * 2.4) + 'deg)';
+  const v = PTR.view;
+  if(v){ v.style.transition = 'none'; v.style.transform = 'translateY(' + (d * 0.8).toFixed(1) + 'px)'; }
+}
+function ptrReset(){
+  const el = PTR.el; if(!el) return;
+  el.classList.remove('track','ready','hold','load','done');
+  el.style.transform = ''; el.style.opacity = '';
+  const ic = el.querySelector('svg'); if(ic) ic.style.transform = '';
+  const v = PTR.view;
+  if(v){
+    v.style.transition = 'transform .3s cubic-bezier(.22,1,.36,1)';
+    v.style.transform = '';
+    setTimeout(() => { try{ v.style.transition = ''; }catch(e){} }, 340);
+  }
+  PTR.dy = 0;
+}
+async function ptrRefresh(){
+  if(PTR.loading) return;
+  PTR.loading = true;
+  const el = PTR.el;
+  el.classList.remove('track','ready','done');
+  el.classList.add('hold','load');
+  el.style.transform = 'translateY(0) scale(1)';
+  el.style.opacity = '1';
+  const ic = el.querySelector('svg'); if(ic) ic.style.transform = '';
+  const v = PTR.view;
+  if(v){ v.style.transition = 'transform .3s cubic-bezier(.22,1,.36,1)'; v.style.transform = 'translateY(26px)'; }
+  vibrate(14);
+  const t0 = Date.now();
+  try{ await loadRates(true); }catch(err){}
+  const wait = Math.max(0, 520 - (Date.now() - t0));
+  if(wait) await new Promise(r => setTimeout(r, wait));
+  el.classList.remove('load');
+  el.classList.add('done');
+  el.innerHTML = svg('check');
+  vibrate(10);
+  const card = $('.convert');
+  if(card){ card.classList.remove('refreshed'); void card.offsetWidth; card.classList.add('refreshed'); }
+  setTimeout(() => { ptrReset(); PTR.loading = false; toast(t('toast.updated')); }, 520);
+}
+function ptrRelease(){
+  _ptrTracking = false; _ptrPulling = false;
+  if(PTR.dy >= PTR_TRIGGER) ptrRefresh(); else ptrReset();
+}
+/* 触摸：每次到顶下拉 */
+document.addEventListener('touchstart', e => {
+  if(PTR.loading || e.touches.length !== 1) return;
+  const v = e.target.closest('.view');
+  if(!v || !v.classList.contains('on') || v.scrollTop > 0) return;
+  if(e.target.closest('.fav-scroll,.chips-row,input,textarea,select,.sheet,.tabbar')) return;
+  _ptrTracking = true; _ptrPulling = false; PTR.view = v;
+  _ptrY = e.touches[0].clientY; _ptrX = e.touches[0].clientX;
+}, {passive:true});
+document.addEventListener('touchmove', e => {
+  if(!_ptrTracking) return;
+  const dy = e.touches[0].clientY - _ptrY, dx = e.touches[0].clientX - _ptrX;
+  if(!_ptrPulling){
+    if(dy > 10 && dy > Math.abs(dx) * 1.3) _ptrPulling = true;
+    else if(dy < -10 || Math.abs(dx) > 14){ _ptrTracking = false; return; }
+    else return;
+  }
+  if(!PTR.view || PTR.view.scrollTop > 0){ _ptrTracking = false; _ptrPulling = false; ptrReset(); return; }
+  if(e.cancelable) e.preventDefault();
+  ptrPaint(dy);
+}, {passive:false});
+document.addEventListener('touchend', () => {
+  if(_ptrTracking && _ptrPulling) ptrRelease();
+  else if(_ptrTracking){ _ptrTracking = false; ptrReset(); }
+}, {passive:true});
+document.addEventListener('touchcancel', () => { _ptrTracking = false; _ptrPulling = false; ptrReset(); }, {passive:true});
+
+/* 鼠标（桌面预览）：从空白处按住下拉 */
+document.addEventListener('pointerdown', e => {
+  if(e.pointerType !== 'mouse' || PTR.loading || e.button !== 0) return;
+  const v = e.target.closest('.view');
+  if(!v || !v.classList.contains('on') || v.scrollTop > 0) return;
+  if(e.target.closest('input,textarea,select,button,a,.fav-scroll,.chips-row,.sheet,.tabbar,.pick,.search')) return;
+  _mDown = true; _mDrag = false; _mView = v; _mY = e.clientY; _mX = e.clientX;
+});
+document.addEventListener('pointermove', e => {
+  if(!_mDown || e.pointerType !== 'mouse') return;
+  const dy = e.clientY - _mY, dx = e.clientX - _mX;
+  if(!_mDrag){
+    if(dy > 12 && dy > Math.abs(dx) * 1.3) _mDrag = true;
+    else if(dy < -10 || Math.abs(dx) > 16){ _mDown = false; }
+    else return;
+  }
+  if(_mView.scrollTop > 0){ _mDown = false; _mDrag = false; ptrReset(); return; }
+  e.preventDefault();
+  ptrPaint(dy);
+});
+document.addEventListener('pointerup', e => {
+  if(!_mDown || e.pointerType !== 'mouse') return;
+  const wasDrag = _mDrag;
+  _mDown = false; _mDrag = false;
+  if(wasDrag) ptrRelease(); else ptrReset();
+});
+document.addEventListener('pointercancel', () => {
+  if(!_mDown) return;
+  _mDown = false; _mDrag = false; ptrReset();
+});
+
+/* 收藏货币对：鼠标也能拖，松手有惯性 */
+let _fd = null;
+document.addEventListener('pointerdown', e => {
+  const sc = e.target.closest('.fav-scroll');
+  if(!sc || e.pointerType !== 'mouse' || e.button !== 0) return;
+  _fd = {sc : sc, x : e.clientX, left : sc.scrollLeft, moved : false, vx : 0, t : performance.now(), id : e.pointerId};
+}, {passive:true});
+document.addEventListener('pointermove', e => {
+  if(!_fd || e.pointerId !== _fd.id) return;
+  const dx = e.clientX - _fd.x;
+  if(!_fd.moved){
+    if(Math.abs(dx) < 5) return;
+    _fd.moved = true;
+    _fd.sc.style.scrollSnapType = 'none';
+    _fd.sc.style.cursor = 'grabbing';
+  }
+  if(e.cancelable) e.preventDefault();
+  const now = performance.now(), dt = Math.max(8, now - _fd.t);
+  const prev = _fd.sc.scrollLeft;
+  _fd.sc.scrollLeft = _fd.left - dx;
+  _fd.vx = (_fd.sc.scrollLeft - prev) / dt;
+  _fd.t = now;
+}, {passive:false});
+function favDragEnd(){
+  if(!_fd) return;
+  const sc = _fd.sc, moved = _fd.moved;
+  let v = _fd.vx * 14;
+  _fd = null;
+  sc.style.cursor = '';
+  if(!moved) return;
+  const glide = () => {
+    if(Math.abs(v) < 0.45){ sc.style.scrollSnapType = ''; return; }
+    sc.scrollLeft += v;
+    v *= 0.93;
+    requestAnimationFrame(glide);
+  };
+  requestAnimationFrame(glide);
+  setTimeout(() => { sc.style.scrollSnapType = ''; }, 900);
+  const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
+  document.addEventListener('click', stop, {capture:true, once:true});
+  setTimeout(() => document.removeEventListener('click', stop, true), 80);
+}
+document.addEventListener('pointerup', e => { if(_fd && e.pointerId === _fd.id) favDragEnd(); }, {passive:true});
+document.addEventListener('pointercancel', () => favDragEnd(), {passive:true});
+
 /* 首屏 */
 function boot(){
   loadSettings();
@@ -2342,6 +2559,7 @@ function boot(){
   });
   applyTheme();
   syncHtmlLang();
+  ptrMount();
   if(!UI.amount) UI.amount = '100000';
   render();
   if(tokens.includes('picker')) setTimeout(() => openPicker('from'), 500);
